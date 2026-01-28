@@ -1,0 +1,2749 @@
+{
+  "suite": {
+    "path": "eval/bi_queries.yaml",
+    "version": 1,
+    "dataset": "fixtures_v1",
+    "cases": 16,
+    "defaults": {}
+  },
+  "graphrag_passed": 0,
+  "graphrag_failed": 16,
+  "graphrag_pass_rate": 0.0,
+  "rag_judge_enabled": false,
+  "rag_judge_threshold": null,
+  "rag_judge_cases": 0,
+  "rag_judge_passed": 0,
+  "rag_judge_pass_rate": null,
+  "breakdown_by_type": {
+    "counting": {
+      "cases": 3,
+      "graph_pass": 0,
+      "rag_pass": 0
+    },
+    "temporal": {
+      "cases": 3,
+      "graph_pass": 0,
+      "rag_pass": 0
+    },
+    "filtering": {
+      "cases": 5,
+      "graph_pass": 0,
+      "rag_pass": 0
+    },
+    "aggregation_A": {
+      "cases": 1,
+      "graph_pass": 0,
+      "rag_pass": 0
+    },
+    "aggregation_B": {
+      "cases": 2,
+      "graph_pass": 0,
+      "rag_pass": 0
+    },
+    "reasoning": {
+      "cases": 1,
+      "graph_pass": 0,
+      "rag_pass": 0
+    },
+    "scenario": {
+      "cases": 1,
+      "graph_pass": 0,
+      "rag_pass": 0
+    }
+  },
+  "baseline_mode_counts": {
+    "structured_tools": 14,
+    "vector_rag": 2
+  },
+  "token_stats": {
+    "rag_avg_total_tokens": 4371.0,
+    "judge_avg_total_tokens": null,
+    "rag_samples_with_usage": 2,
+    "judge_samples_with_usage": 0
+  },
+  "env": {
+    "azure_chat_deployment": "gpt-5-nano",
+    "azure_embedding_deployment": "text-embedding-3-large"
+  },
+  "results": [
+    {
+      "id": "c01_count_senior_python_feb_2026",
+      "type": "counting",
+      "question": "Ilu senior Python dostępnych w oknie 2026-02-01..2026-02-28 z min 0.5 FTE?",
+      "effective_top_k": 5,
+      "baseline_mode": "structured_tools",
+      "graphrag_ok": false,
+      "graphrag_msg": "Expected count=1, got 12",
+      "graphrag_out": {
+        "count": 12,
+        "person_ids": [
+          "p_gen_001",
+          "p_gen_002",
+          "p_gen_004",
+          "p_gen_006",
+          "p_gen_012",
+          "p_gen_013",
+          "p_gen_024",
+          "p_gen_028",
+          "p_gen_031",
+          "p_gen_040",
+          "p_gen_047",
+          "p_gen_049"
+        ],
+        "filters": {
+          "skill": "Python",
+          "seniority": "senior",
+          "start_date": "2026-02-01",
+          "end_date": "2026-02-28",
+          "min_free_fte": 0.5
+        }
+      },
+      "rag_out": {
+        "answer": "Odpowiedź: 12 osób.\nPerson IDs: p_gen_001, p_gen_002, p_gen_004, p_gen_006, p_gen_012, p_gen_013, p_gen_024, p_gen_028, p_gen_031, p_gen_040, p_gen_047, p_gen_049",
+        "hits": [],
+        "error": null,
+        "usage": null
+      },
+      "retrieval": {
+        "hit_doc_ids": [],
+        "hit_source_types": [],
+        "target_person_id": null,
+        "target_rfp_id": null,
+        "contains_target_person": false,
+        "contains_target_rfp": false
+      },
+      "rag_judge": null,
+      "rag_judge_ok": null,
+      "judge_usage": null
+    },
+    {
+      "id": "c02_count_any_aws_max_rate_100_window",
+      "type": "counting",
+      "question": "Ilu ludzi z AWS ma >=0.5 FTE w oknie 2026-01-15..2026-03-31?",
+      "effective_top_k": 5,
+      "baseline_mode": "structured_tools",
+      "graphrag_ok": false,
+      "graphrag_msg": "Expected count=1, got 27",
+      "graphrag_out": {
+        "count": 27,
+        "person_ids": [
+          "p_gen_001",
+          "p_gen_002",
+          "p_gen_003",
+          "p_gen_004",
+          "p_gen_005",
+          "p_gen_006",
+          "p_gen_008",
+          "p_gen_009",
+          "p_gen_011",
+          "p_gen_018",
+          "p_gen_019",
+          "p_gen_023",
+          "p_gen_024",
+          "p_gen_025",
+          "p_gen_027",
+          "p_gen_029",
+          "p_gen_031",
+          "p_gen_034",
+          "p_gen_035",
+          "p_gen_036",
+          "p_gen_038",
+          "p_gen_041",
+          "p_gen_043",
+          "p_gen_044",
+          "p_gen_045",
+          "p_gen_046",
+          "p_gen_048"
+        ],
+        "filters": {
+          "skill": "AWS",
+          "seniority": null,
+          "start_date": "2026-01-15",
+          "end_date": "2026-03-31",
+          "min_free_fte": 0.5
+        }
+      },
+      "rag_out": {
+        "answer": "Odpowiedź: 27 osób.\nPerson IDs: p_gen_001, p_gen_002, p_gen_003, p_gen_004, p_gen_005, p_gen_006, p_gen_008, p_gen_009, p_gen_011, p_gen_018, p_gen_019, p_gen_023, p_gen_024, p_gen_025, p_gen_027, p_gen_029, p_gen_031, p_gen_034, p_gen_035, p_gen_036, p_gen_038, p_gen_041, p_gen_043, p_gen_044, p_gen_045, p_gen_046, p_gen_048",
+        "hits": [],
+        "error": null,
+        "usage": null
+      },
+      "retrieval": {
+        "hit_doc_ids": [],
+        "hit_source_types": [],
+        "target_person_id": null,
+        "target_rfp_id": null,
+        "contains_target_person": false,
+        "contains_target_rfp": false
+      },
+      "rag_judge": null,
+      "rag_judge_ok": null,
+      "judge_usage": null
+    },
+    {
+      "id": "t01_temporal_python_rfp_window",
+      "type": "temporal",
+      "question": "Kto ma >=0.5 FTE i Python w oknie 2026-01-15..2026-03-31?",
+      "effective_top_k": 5,
+      "baseline_mode": "structured_tools",
+      "graphrag_ok": false,
+      "graphrag_msg": "Expected IDs ['p_001'], got ['p_gen_001', 'p_gen_002', 'p_gen_003', 'p_gen_004', 'p_gen_006', 'p_gen_008', 'p_gen_012', 'p_gen_013', 'p_gen_015', 'p_gen_019', 'p_gen_024', 'p_gen_028', 'p_gen_031', 'p_gen_036', 'p_gen_039', 'p_gen_040', 'p_gen_042', 'p_gen_047', 'p_gen_049', 'p_gen_050']",
+      "graphrag_out": {
+        "window": {
+          "start_date": "2026-01-15",
+          "end_date": "2026-03-31"
+        },
+        "filters": {
+          "min_free_fte": 0.5,
+          "skill": "Python",
+          "seniority": null,
+          "location": null,
+          "max_rate": null,
+          "limit": 50
+        },
+        "results": [
+          {
+            "person_id": "p_gen_050",
+            "name": "Julia Nowak",
+            "seniority": "junior",
+            "location": "PL",
+            "rate_min": 43.0,
+            "rate_max": 53.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_039",
+            "name": "Tomasz Kowalczyk",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 57.0,
+            "rate_max": 71.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_042",
+            "name": "Marek Wójcik",
+            "seniority": "mid",
+            "location": "PL",
+            "rate_min": 67.0,
+            "rate_max": 81.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_015",
+            "name": "Julia Zieliński",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 72.0,
+            "rate_max": 83.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_013",
+            "name": "Julia Wiśniewski",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 92.0,
+            "rate_max": 102.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_006",
+            "name": "Marek Wójcik",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 93.0,
+            "rate_max": 103.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_040",
+            "name": "Anna Kamińska",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 93.0,
+            "rate_max": 104.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_002",
+            "name": "Zuzanna Kamińska",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 97.0,
+            "rate_max": 116.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_049",
+            "name": "Alicja Wójcik",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 95.0,
+            "rate_max": 118.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_047",
+            "name": "Zuzanna Szymański",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 96.0,
+            "rate_max": 118.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_001",
+            "name": "Alicja Wiśniewski",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 111.0,
+            "rate_max": 127.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_024",
+            "name": "Kamil Wójcik",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 93.0,
+            "rate_max": 131.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_028",
+            "name": "Anna Kamińska",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 118.0,
+            "rate_max": 133.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_012",
+            "name": "Marek Nowak",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 112.0,
+            "rate_max": 135.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_031",
+            "name": "Jan Kowalczyk",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 90.0,
+            "rate_max": 139.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_004",
+            "name": "Kamil Szymański",
+            "seniority": "senior",
+            "location": "remote",
+            "rate_min": 128.0,
+            "rate_max": 139.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_036",
+            "name": "Marek Kowalski",
+            "seniority": "staff",
+            "location": "PL",
+            "rate_min": 153.0,
+            "rate_max": 174.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_019",
+            "name": "Zuzanna Wójcik",
+            "seniority": "staff",
+            "location": "remote",
+            "rate_min": 162.0,
+            "rate_max": 175.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_008",
+            "name": "Anna Kowalski",
+            "seniority": "staff",
+            "location": "DE",
+            "rate_min": 173.0,
+            "rate_max": 185.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          },
+          {
+            "person_id": "p_gen_003",
+            "name": "Julia Wiśniewski",
+            "seniority": "staff",
+            "location": "DE",
+            "rate_min": 171.0,
+            "rate_max": 188.0,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          }
+        ],
+        "count": 20
+      },
+      "rag_out": {
+        "answer": "Oto osoby z free_fte >= 0.5 w oknie 2026-01-15..2026-03-31:\n- p_gen_050\n- p_gen_039\n- p_gen_042\n- p_gen_015\n- p_gen_013\n- p_gen_006\n- p_gen_040\n- p_gen_002\n- p_gen_049\n- p_gen_047\n- p_gen_001\n- p_gen_024\n- p_gen_028\n- p_gen_012\n- p_gen_031\n- p_gen_004\n- p_gen_036\n- p_gen_019\n- p_gen_008\n- p_gen_003",
+        "hits": [],
+        "error": null,
+        "usage": null
+      },
+      "retrieval": {
+        "hit_doc_ids": [],
+        "hit_source_types": [],
+        "target_person_id": null,
+        "target_rfp_id": null,
+        "contains_target_person": false,
+        "contains_target_rfp": false
+      },
+      "rag_judge": null,
+      "rag_judge_ok": null,
+      "judge_usage": null
+    },
+    {
+      "id": "t02_temporal_any_free_fte_1_feb",
+      "type": "temporal",
+      "question": "Kto ma 1.0 FTE wolne w lutym 2026?",
+      "effective_top_k": 5,
+      "baseline_mode": "structured_tools",
+      "graphrag_ok": false,
+      "graphrag_msg": "Expected IDs ['p_001'], got ['p_gen_001', 'p_gen_002', 'p_gen_003', 'p_gen_004', 'p_gen_005', 'p_gen_006', 'p_gen_007', 'p_gen_008', 'p_gen_009', 'p_gen_010', 'p_gen_011', 'p_gen_012', 'p_gen_013', 'p_gen_014', 'p_gen_015', 'p_gen_016', 'p_gen_017', 'p_gen_018', 'p_gen_019', 'p_gen_020', 'p_gen_021', 'p_gen_022', 'p_gen_023', 'p_gen_024', 'p_gen_025', 'p_gen_026', 'p_gen_027', 'p_gen_028', 'p_gen_029', 'p_gen_030', 'p_gen_031', 'p_gen_032', 'p_gen_033', 'p_gen_034', 'p_gen_035', 'p_gen_036', 'p_gen_037', 'p_gen_038', 'p_gen_039', 'p_gen_040', 'p_gen_041', 'p_gen_042', 'p_gen_043', 'p_gen_044', 'p_gen_045', 'p_gen_046', 'p_gen_047', 'p_gen_048', 'p_gen_049', 'p_gen_050']",
+      "graphrag_out": {
+        "window": {
+          "start_date": "2026-02-01",
+          "end_date": "2026-02-28"
+        },
+        "filters": {
+          "min_free_fte": 1.0,
+          "skill": null,
+          "seniority": null,
+          "location": null,
+          "max_rate": null,
+          "limit": 50
+        },
+        "results": [
+          {
+            "person_id": "p_gen_021",
+            "name": "Marek Kamińska",
+            "seniority": "junior",
+            "location": "remote",
+            "rate_min": 35.0,
+            "rate_max": 47.0
+          },
+          {
+            "person_id": "p_gen_009",
+            "name": "Alicja Zieliński",
+            "seniority": "junior",
+            "location": "PL",
+            "rate_min": 36.0,
+            "rate_max": 48.0
+          },
+          {
+            "person_id": "p_gen_007",
+            "name": "Jan Kamińska",
+            "seniority": "junior",
+            "location": "DE",
+            "rate_min": 41.0,
+            "rate_max": 51.0
+          },
+          {
+            "person_id": "p_gen_016",
+            "name": "Kamil Nowak",
+            "seniority": "junior",
+            "location": "remote",
+            "rate_min": 41.0,
+            "rate_max": 51.0
+          },
+          {
+            "person_id": "p_gen_050",
+            "name": "Julia Nowak",
+            "seniority": "junior",
+            "location": "PL",
+            "rate_min": 43.0,
+            "rate_max": 53.0
+          },
+          {
+            "person_id": "p_gen_037",
+            "name": "Julia Wiśniewski",
+            "seniority": "junior",
+            "location": "remote",
+            "rate_min": 42.0,
+            "rate_max": 54.0
+          },
+          {
+            "person_id": "p_gen_039",
+            "name": "Tomasz Kowalczyk",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 57.0,
+            "rate_max": 71.0
+          },
+          {
+            "person_id": "p_gen_022",
+            "name": "Kamil Wójcik",
+            "seniority": "mid",
+            "location": "DE",
+            "rate_min": 63.0,
+            "rate_max": 74.0
+          },
+          {
+            "person_id": "p_gen_032",
+            "name": "Marek Kowalczyk",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 65.0,
+            "rate_max": 75.0
+          },
+          {
+            "person_id": "p_gen_041",
+            "name": "Piotr Zieliński",
+            "seniority": "mid",
+            "location": "PL",
+            "rate_min": 57.0,
+            "rate_max": 77.0
+          },
+          {
+            "person_id": "p_gen_029",
+            "name": "Kamil Kowalczyk",
+            "seniority": "mid",
+            "location": "DE",
+            "rate_min": 60.0,
+            "rate_max": 81.0
+          },
+          {
+            "person_id": "p_gen_042",
+            "name": "Marek Wójcik",
+            "seniority": "mid",
+            "location": "PL",
+            "rate_min": 67.0,
+            "rate_max": 81.0
+          },
+          {
+            "person_id": "p_gen_015",
+            "name": "Julia Zieliński",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 72.0,
+            "rate_max": 83.0
+          },
+          {
+            "person_id": "p_gen_018",
+            "name": "Julia Kamińska",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 60.0,
+            "rate_max": 85.0
+          },
+          {
+            "person_id": "p_gen_046",
+            "name": "Tomasz Kowalski",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 58.0,
+            "rate_max": 85.0
+          },
+          {
+            "person_id": "p_gen_020",
+            "name": "Zuzanna Kamińska",
+            "seniority": "mid",
+            "location": "DE",
+            "rate_min": 70.0,
+            "rate_max": 85.0
+          },
+          {
+            "person_id": "p_gen_034",
+            "name": "Julia Kamińska",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 69.0,
+            "rate_max": 87.0
+          },
+          {
+            "person_id": "p_gen_030",
+            "name": "Anna Nowak",
+            "seniority": "mid",
+            "location": "DE",
+            "rate_min": 74.0,
+            "rate_max": 89.0
+          },
+          {
+            "person_id": "p_gen_048",
+            "name": "Marek Kowalski",
+            "seniority": "mid",
+            "location": "DE",
+            "rate_min": 69.0,
+            "rate_max": 89.0
+          },
+          {
+            "person_id": "p_gen_014",
+            "name": "Marek Wiśniewski",
+            "seniority": "mid",
+            "location": "DE",
+            "rate_min": 76.0,
+            "rate_max": 89.0
+          },
+          {
+            "person_id": "p_gen_017",
+            "name": "Zuzanna Szymański",
+            "seniority": "mid",
+            "location": "PL",
+            "rate_min": 68.0,
+            "rate_max": 89.0
+          },
+          {
+            "person_id": "p_gen_013",
+            "name": "Julia Wiśniewski",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 92.0,
+            "rate_max": 102.0
+          },
+          {
+            "person_id": "p_gen_006",
+            "name": "Marek Wójcik",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 93.0,
+            "rate_max": 103.0
+          },
+          {
+            "person_id": "p_gen_026",
+            "name": "Piotr Kowalski",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 91.0,
+            "rate_max": 103.0
+          },
+          {
+            "person_id": "p_gen_040",
+            "name": "Anna Kamińska",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 93.0,
+            "rate_max": 104.0
+          },
+          {
+            "person_id": "p_gen_005",
+            "name": "Jan Szymański",
+            "seniority": "senior",
+            "location": "remote",
+            "rate_min": 94.0,
+            "rate_max": 112.0
+          },
+          {
+            "person_id": "p_gen_002",
+            "name": "Zuzanna Kamińska",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 97.0,
+            "rate_max": 116.0
+          },
+          {
+            "person_id": "p_gen_049",
+            "name": "Alicja Wójcik",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 95.0,
+            "rate_max": 118.0
+          },
+          {
+            "person_id": "p_gen_047",
+            "name": "Zuzanna Szymański",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 96.0,
+            "rate_max": 118.0
+          },
+          {
+            "person_id": "p_gen_033",
+            "name": "Jan Nowak",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 95.0,
+            "rate_max": 124.0
+          },
+          {
+            "person_id": "p_gen_001",
+            "name": "Alicja Wiśniewski",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 111.0,
+            "rate_max": 127.0
+          },
+          {
+            "person_id": "p_gen_035",
+            "name": "Julia Kowalski",
+            "seniority": "senior",
+            "location": "remote",
+            "rate_min": 117.0,
+            "rate_max": 130.0
+          },
+          {
+            "person_id": "p_gen_045",
+            "name": "Piotr Kamińska",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 99.0,
+            "rate_max": 130.0
+          },
+          {
+            "person_id": "p_gen_024",
+            "name": "Kamil Wójcik",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 93.0,
+            "rate_max": 131.0
+          },
+          {
+            "person_id": "p_gen_010",
+            "name": "Piotr Kowalczyk",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 92.0,
+            "rate_max": 131.0
+          },
+          {
+            "person_id": "p_gen_028",
+            "name": "Anna Kamińska",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 118.0,
+            "rate_max": 133.0
+          },
+          {
+            "person_id": "p_gen_038",
+            "name": "Tomasz Wójcik",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 106.0,
+            "rate_max": 134.0
+          },
+          {
+            "person_id": "p_gen_012",
+            "name": "Marek Nowak",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 112.0,
+            "rate_max": 135.0
+          },
+          {
+            "person_id": "p_gen_025",
+            "name": "Tomasz Kowalczyk",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 91.0,
+            "rate_max": 138.0
+          },
+          {
+            "person_id": "p_gen_044",
+            "name": "Alicja Zieliński",
+            "seniority": "senior",
+            "location": "remote",
+            "rate_min": 124.0,
+            "rate_max": 139.0
+          },
+          {
+            "person_id": "p_gen_031",
+            "name": "Jan Kowalczyk",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 90.0,
+            "rate_max": 139.0
+          },
+          {
+            "person_id": "p_gen_004",
+            "name": "Kamil Szymański",
+            "seniority": "senior",
+            "location": "remote",
+            "rate_min": 128.0,
+            "rate_max": 139.0
+          },
+          {
+            "person_id": "p_gen_027",
+            "name": "Tomasz Wójcik",
+            "seniority": "senior",
+            "location": "remote",
+            "rate_min": 110.0,
+            "rate_max": 139.0
+          },
+          {
+            "person_id": "p_gen_011",
+            "name": "Zuzanna Nowak",
+            "seniority": "senior",
+            "location": "remote",
+            "rate_min": 128.0,
+            "rate_max": 139.0
+          },
+          {
+            "person_id": "p_gen_036",
+            "name": "Marek Kowalski",
+            "seniority": "staff",
+            "location": "PL",
+            "rate_min": 153.0,
+            "rate_max": 174.0
+          },
+          {
+            "person_id": "p_gen_019",
+            "name": "Zuzanna Wójcik",
+            "seniority": "staff",
+            "location": "remote",
+            "rate_min": 162.0,
+            "rate_max": 175.0
+          },
+          {
+            "person_id": "p_gen_023",
+            "name": "Jan Nowak",
+            "seniority": "staff",
+            "location": "remote",
+            "rate_min": 165.0,
+            "rate_max": 176.0
+          },
+          {
+            "person_id": "p_gen_008",
+            "name": "Anna Kowalski",
+            "seniority": "staff",
+            "location": "DE",
+            "rate_min": 173.0,
+            "rate_max": 185.0
+          },
+          {
+            "person_id": "p_gen_043",
+            "name": "Piotr Kamińska",
+            "seniority": "staff",
+            "location": "DE",
+            "rate_min": 134.0,
+            "rate_max": 185.0
+          },
+          {
+            "person_id": "p_gen_003",
+            "name": "Julia Wiśniewski",
+            "seniority": "staff",
+            "location": "DE",
+            "rate_min": 171.0,
+            "rate_max": 188.0
+          }
+        ],
+        "count": 50
+      },
+      "rag_out": {
+        "answer": "Oto osoby z free_fte >= 1.0 w oknie 2026-02-01..2026-02-28:\n- p_gen_021\n- p_gen_009\n- p_gen_007\n- p_gen_016\n- p_gen_050\n- p_gen_037\n- p_gen_039\n- p_gen_022\n- p_gen_032\n- p_gen_041\n- p_gen_029\n- p_gen_042\n- p_gen_015\n- p_gen_018\n- p_gen_046\n- p_gen_020\n- p_gen_034\n- p_gen_030\n- p_gen_048\n- p_gen_014\n- p_gen_017\n- p_gen_013\n- p_gen_006\n- p_gen_026\n- p_gen_040\n- p_gen_005\n- p_gen_002\n- p_gen_049\n- p_gen_047\n- p_gen_033\n- p_gen_001\n- p_gen_035\n- p_gen_045\n- p_gen_024\n- p_gen_010\n- p_gen_028\n- p_gen_038\n- p_gen_012\n- p_gen_025\n- p_gen_044\n- p_gen_031\n- p_gen_004\n- p_gen_027\n- p_gen_011\n- p_gen_036\n- p_gen_019\n- p_gen_023\n- p_gen_008\n- p_gen_043\n- p_gen_003",
+        "hits": [],
+        "error": null,
+        "usage": null
+      },
+      "retrieval": {
+        "hit_doc_ids": [],
+        "hit_source_types": [],
+        "target_person_id": null,
+        "target_rfp_id": null,
+        "contains_target_person": false,
+        "contains_target_rfp": false
+      },
+      "rag_judge": null,
+      "rag_judge_ok": null,
+      "judge_usage": null
+    },
+    {
+      "id": "f01_filter_aws_rate_100",
+      "type": "filtering",
+      "question": "Pokaż osoby z AWS i rate_max <= 100",
+      "effective_top_k": 5,
+      "baseline_mode": "structured_tools",
+      "graphrag_ok": false,
+      "graphrag_msg": "Expected IDs ['p_001', 'p_002'], got ['p_gen_009', 'p_gen_018', 'p_gen_029', 'p_gen_034', 'p_gen_041', 'p_gen_046', 'p_gen_048']",
+      "graphrag_out": {
+        "filters": {
+          "seniority": null,
+          "location": null,
+          "max_rate": 100,
+          "skills": [
+            "AWS"
+          ],
+          "skills_mode": "any",
+          "start_date": null,
+          "end_date": null,
+          "min_free_fte": 0.0,
+          "limit": 50
+        },
+        "results": [
+          {
+            "person_id": "p_gen_009",
+            "name": "Alicja Zieliński",
+            "seniority": "junior",
+            "location": "PL",
+            "rate_min": 36.0,
+            "rate_max": 48.0,
+            "skills": [
+              "kubernetes",
+              "terraform",
+              "typescript",
+              "aws",
+              "django"
+            ],
+            "allocated_fte": 0,
+            "free_fte": 1.0
+          },
+          {
+            "person_id": "p_gen_041",
+            "name": "Piotr Zieliński",
+            "seniority": "mid",
+            "location": "PL",
+            "rate_min": 57.0,
+            "rate_max": 77.0,
+            "skills": [
+              "redis",
+              "azure",
+              "react",
+              "databricks",
+              "aws",
+              "django",
+              "docker"
+            ],
+            "allocated_fte": 0,
+            "free_fte": 1.0
+          },
+          {
+            "person_id": "p_gen_029",
+            "name": "Kamil Kowalczyk",
+            "seniority": "mid",
+            "location": "DE",
+            "rate_min": 60.0,
+            "rate_max": 81.0,
+            "skills": [
+              "fastapi",
+              "azure",
+              "java",
+              "terraform",
+              "typescript",
+              "aws",
+              "django"
+            ],
+            "allocated_fte": 0,
+            "free_fte": 1.0
+          },
+          {
+            "person_id": "p_gen_018",
+            "name": "Julia Kamińska",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 60.0,
+            "rate_max": 85.0,
+            "skills": [
+              "docker",
+              "java",
+              "django",
+              "aws",
+              "kubernetes",
+              "react",
+              "postgresql"
+            ],
+            "allocated_fte": 0,
+            "free_fte": 1.0
+          },
+          {
+            "person_id": "p_gen_046",
+            "name": "Tomasz Kowalski",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 58.0,
+            "rate_max": 85.0,
+            "skills": [
+              "react",
+              "fastapi",
+              "redis",
+              "databricks",
+              "docker",
+              "aws",
+              "azure"
+            ],
+            "allocated_fte": 0,
+            "free_fte": 1.0
+          },
+          {
+            "person_id": "p_gen_034",
+            "name": "Julia Kamińska",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 69.0,
+            "rate_max": 87.0,
+            "skills": [
+              "aws",
+              "redis",
+              "react",
+              "django",
+              "azure",
+              "terraform",
+              "java"
+            ],
+            "allocated_fte": 0,
+            "free_fte": 1.0
+          },
+          {
+            "person_id": "p_gen_048",
+            "name": "Marek Kowalski",
+            "seniority": "mid",
+            "location": "DE",
+            "rate_min": 69.0,
+            "rate_max": 89.0,
+            "skills": [
+              "databricks",
+              "aws",
+              "docker",
+              "typescript",
+              "kubernetes",
+              "redis",
+              "terraform"
+            ],
+            "allocated_fte": 0,
+            "free_fte": 1.0
+          }
+        ],
+        "count": 7
+      },
+      "rag_out": {
+        "answer": "Oto osoby spełniające warunki:\n- p_gen_009\n- p_gen_041\n- p_gen_029\n- p_gen_018\n- p_gen_046\n- p_gen_034\n- p_gen_048",
+        "hits": [],
+        "error": null,
+        "usage": null
+      },
+      "retrieval": {
+        "hit_doc_ids": [],
+        "hit_source_types": [],
+        "target_person_id": null,
+        "target_rfp_id": null,
+        "contains_target_person": false,
+        "contains_target_rfp": false
+      },
+      "rag_judge": null,
+      "rag_judge_ok": null,
+      "judge_usage": null
+    },
+    {
+      "id": "f02_filter_python_senior",
+      "type": "filtering",
+      "question": "Pokaż seniorów z Python",
+      "effective_top_k": 5,
+      "baseline_mode": "structured_tools",
+      "graphrag_ok": false,
+      "graphrag_msg": "Expected IDs ['p_001', 'p_003'], got ['p_gen_001', 'p_gen_002', 'p_gen_004', 'p_gen_006', 'p_gen_012', 'p_gen_013', 'p_gen_024', 'p_gen_028', 'p_gen_031', 'p_gen_040', 'p_gen_047', 'p_gen_049']",
+      "graphrag_out": {
+        "filters": {
+          "seniority": "senior",
+          "location": null,
+          "max_rate": null,
+          "skills": [
+            "Python"
+          ],
+          "skills_mode": "any",
+          "start_date": null,
+          "end_date": null,
+          "min_free_fte": 0.0,
+          "limit": 50
+        },
+        "results": [
+          {
+            "person_id": "p_gen_013",
+            "name": "Julia Wiśniewski",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 92.0,
+            "rate_max": 102.0,
+            "skills": [
+              "python",
+              "django",
+              "postgresql",
+              "databricks",
+              "docker",
+              "azure",
+              "react",
+              "spring",
+              "terraform"
+            ]
+          },
+          {
+            "person_id": "p_gen_006",
+            "name": "Marek Wójcik",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 93.0,
+            "rate_max": 103.0,
+            "skills": [
+              "python",
+              "azure",
+              "kubernetes",
+              "redis",
+              "django",
+              "spring",
+              "fastapi",
+              "aws",
+              "typescript"
+            ]
+          },
+          {
+            "person_id": "p_gen_040",
+            "name": "Anna Kamińska",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 93.0,
+            "rate_max": 104.0,
+            "skills": [
+              "fastapi",
+              "django",
+              "terraform",
+              "python",
+              "redis",
+              "docker",
+              "spring",
+              "java",
+              "react"
+            ]
+          },
+          {
+            "person_id": "p_gen_002",
+            "name": "Zuzanna Kamińska",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 97.0,
+            "rate_max": 116.0,
+            "skills": [
+              "java",
+              "python",
+              "redis",
+              "aws",
+              "azure",
+              "kubernetes",
+              "docker",
+              "react",
+              "spring"
+            ]
+          },
+          {
+            "person_id": "p_gen_049",
+            "name": "Alicja Wójcik",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 95.0,
+            "rate_max": 118.0,
+            "skills": [
+              "fastapi",
+              "kubernetes",
+              "redis",
+              "typescript",
+              "django",
+              "java",
+              "azure",
+              "python",
+              "react"
+            ]
+          },
+          {
+            "person_id": "p_gen_047",
+            "name": "Zuzanna Szymański",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 96.0,
+            "rate_max": 118.0,
+            "skills": [
+              "react",
+              "typescript",
+              "azure",
+              "redis",
+              "django",
+              "python",
+              "postgresql",
+              "docker",
+              "fastapi"
+            ]
+          },
+          {
+            "person_id": "p_gen_001",
+            "name": "Alicja Wiśniewski",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 111.0,
+            "rate_max": 127.0,
+            "skills": [
+              "python",
+              "java",
+              "aws",
+              "databricks",
+              "terraform",
+              "docker",
+              "spring",
+              "typescript",
+              "kubernetes"
+            ]
+          },
+          {
+            "person_id": "p_gen_024",
+            "name": "Kamil Wójcik",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 93.0,
+            "rate_max": 131.0,
+            "skills": [
+              "docker",
+              "typescript",
+              "redis",
+              "terraform",
+              "django",
+              "databricks",
+              "python",
+              "kubernetes",
+              "aws"
+            ]
+          },
+          {
+            "person_id": "p_gen_028",
+            "name": "Anna Kamińska",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 118.0,
+            "rate_max": 133.0,
+            "skills": [
+              "kubernetes",
+              "java",
+              "docker",
+              "azure",
+              "spring",
+              "terraform",
+              "typescript",
+              "react",
+              "python"
+            ]
+          },
+          {
+            "person_id": "p_gen_012",
+            "name": "Marek Nowak",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 112.0,
+            "rate_max": 135.0,
+            "skills": [
+              "terraform",
+              "spring",
+              "fastapi",
+              "python",
+              "postgresql",
+              "redis",
+              "react",
+              "kubernetes",
+              "java"
+            ]
+          },
+          {
+            "person_id": "p_gen_031",
+            "name": "Jan Kowalczyk",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 90.0,
+            "rate_max": 139.0,
+            "skills": [
+              "react",
+              "docker",
+              "terraform",
+              "postgresql",
+              "java",
+              "python",
+              "spring",
+              "aws",
+              "azure"
+            ]
+          },
+          {
+            "person_id": "p_gen_004",
+            "name": "Kamil Szymański",
+            "seniority": "senior",
+            "location": "remote",
+            "rate_min": 128.0,
+            "rate_max": 139.0,
+            "skills": [
+              "django",
+              "kubernetes",
+              "aws",
+              "redis",
+              "databricks",
+              "python",
+              "docker",
+              "typescript",
+              "java"
+            ]
+          }
+        ],
+        "count": 12
+      },
+      "rag_out": {
+        "answer": "Oto osoby spełniające warunki:\n- p_gen_013\n- p_gen_006\n- p_gen_040\n- p_gen_002\n- p_gen_049\n- p_gen_047\n- p_gen_001\n- p_gen_024\n- p_gen_028\n- p_gen_012\n- p_gen_031\n- p_gen_004",
+        "hits": [],
+        "error": null,
+        "usage": null
+      },
+      "retrieval": {
+        "hit_doc_ids": [],
+        "hit_source_types": [],
+        "target_person_id": null,
+        "target_rfp_id": null,
+        "contains_target_person": false,
+        "contains_target_rfp": false
+      },
+      "rag_judge": null,
+      "rag_judge_ok": null,
+      "judge_usage": null
+    },
+    {
+      "id": "f03_filter_aws_rate_100_and_free_window",
+      "type": "filtering",
+      "question": "Pokaż osoby z AWS, max 100, i >=0.5 FTE w oknie 2026-01-15..2026-03-31",
+      "effective_top_k": 5,
+      "baseline_mode": "structured_tools",
+      "graphrag_ok": false,
+      "graphrag_msg": "Expected IDs ['p_001'], got ['p_gen_009', 'p_gen_018', 'p_gen_029', 'p_gen_034', 'p_gen_041', 'p_gen_046', 'p_gen_048']",
+      "graphrag_out": {
+        "filters": {
+          "seniority": null,
+          "location": null,
+          "max_rate": 100,
+          "skills": [
+            "AWS"
+          ],
+          "skills_mode": "any",
+          "start_date": "2026-01-15",
+          "end_date": "2026-03-31",
+          "min_free_fte": 0.5,
+          "limit": 50
+        },
+        "results": [
+          {
+            "person_id": "p_gen_009",
+            "name": "Alicja Zieliński",
+            "seniority": "junior",
+            "location": "PL",
+            "rate_min": 36.0,
+            "rate_max": 48.0,
+            "skills": [
+              "kubernetes",
+              "terraform",
+              "typescript",
+              "aws",
+              "django"
+            ],
+            "allocated_fte": 0,
+            "free_fte": 1.0
+          },
+          {
+            "person_id": "p_gen_041",
+            "name": "Piotr Zieliński",
+            "seniority": "mid",
+            "location": "PL",
+            "rate_min": 57.0,
+            "rate_max": 77.0,
+            "skills": [
+              "redis",
+              "azure",
+              "react",
+              "databricks",
+              "aws",
+              "django",
+              "docker"
+            ],
+            "allocated_fte": 0,
+            "free_fte": 1.0
+          },
+          {
+            "person_id": "p_gen_029",
+            "name": "Kamil Kowalczyk",
+            "seniority": "mid",
+            "location": "DE",
+            "rate_min": 60.0,
+            "rate_max": 81.0,
+            "skills": [
+              "fastapi",
+              "azure",
+              "java",
+              "terraform",
+              "typescript",
+              "aws",
+              "django"
+            ],
+            "allocated_fte": 0,
+            "free_fte": 1.0
+          },
+          {
+            "person_id": "p_gen_018",
+            "name": "Julia Kamińska",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 60.0,
+            "rate_max": 85.0,
+            "skills": [
+              "docker",
+              "java",
+              "django",
+              "aws",
+              "kubernetes",
+              "react",
+              "postgresql"
+            ],
+            "allocated_fte": 0,
+            "free_fte": 1.0
+          },
+          {
+            "person_id": "p_gen_046",
+            "name": "Tomasz Kowalski",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 58.0,
+            "rate_max": 85.0,
+            "skills": [
+              "react",
+              "fastapi",
+              "redis",
+              "databricks",
+              "docker",
+              "aws",
+              "azure"
+            ],
+            "allocated_fte": 0,
+            "free_fte": 1.0
+          },
+          {
+            "person_id": "p_gen_034",
+            "name": "Julia Kamińska",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 69.0,
+            "rate_max": 87.0,
+            "skills": [
+              "aws",
+              "redis",
+              "react",
+              "django",
+              "azure",
+              "terraform",
+              "java"
+            ],
+            "allocated_fte": 0,
+            "free_fte": 1.0
+          },
+          {
+            "person_id": "p_gen_048",
+            "name": "Marek Kowalski",
+            "seniority": "mid",
+            "location": "DE",
+            "rate_min": 69.0,
+            "rate_max": 89.0,
+            "skills": [
+              "databricks",
+              "aws",
+              "docker",
+              "typescript",
+              "kubernetes",
+              "redis",
+              "terraform"
+            ],
+            "allocated_fte": 0,
+            "free_fte": 1.0
+          }
+        ],
+        "count": 7
+      },
+      "rag_out": {
+        "answer": "Oto osoby spełniające warunki:\n- p_gen_009\n- p_gen_041\n- p_gen_029\n- p_gen_018\n- p_gen_046\n- p_gen_034\n- p_gen_048",
+        "hits": [],
+        "error": null,
+        "usage": null
+      },
+      "retrieval": {
+        "hit_doc_ids": [],
+        "hit_source_types": [],
+        "target_person_id": null,
+        "target_rfp_id": null,
+        "contains_target_person": false,
+        "contains_target_rfp": false
+      },
+      "rag_judge": null,
+      "rag_judge_ok": null,
+      "judge_usage": null
+    },
+    {
+      "id": "a01_agg_rates_by_seniority",
+      "type": "aggregation_A",
+      "question": "Agregacja: avg/min/max rate_max per seniority",
+      "effective_top_k": 5,
+      "baseline_mode": "structured_tools",
+      "graphrag_ok": false,
+      "graphrag_msg": "Missing expected row subset: {'seniority': 'senior', 'people_count': 2}",
+      "graphrag_out": {
+        "type": "aggregation_A_rates_by_seniority",
+        "filters": {
+          "location": null,
+          "seniority": null
+        },
+        "rows": [
+          {
+            "seniority": "senior",
+            "people_count": 23,
+            "avg_rate_max": 125.39,
+            "min_rate_max": 102.0,
+            "max_rate_max": 139.0
+          },
+          {
+            "seniority": "mid",
+            "people_count": 15,
+            "avg_rate_max": 82.67,
+            "min_rate_max": 71.0,
+            "max_rate_max": 89.0
+          },
+          {
+            "seniority": "junior",
+            "people_count": 6,
+            "avg_rate_max": 50.67,
+            "min_rate_max": 47.0,
+            "max_rate_max": 54.0
+          },
+          {
+            "seniority": "staff",
+            "people_count": 6,
+            "avg_rate_max": 180.5,
+            "min_rate_max": 174.0,
+            "max_rate_max": 188.0
+          }
+        ],
+        "count": 4
+      },
+      "rag_out": {
+        "answer": "Rates by seniority (avg_rate):\n- senior: avg_rate=None people_count=23\n- mid: avg_rate=None people_count=15\n- junior: avg_rate=None people_count=6\n- staff: avg_rate=None people_count=6",
+        "hits": [],
+        "error": null,
+        "usage": null
+      },
+      "retrieval": {
+        "hit_doc_ids": [],
+        "hit_source_types": [],
+        "target_person_id": null,
+        "target_rfp_id": null,
+        "contains_target_person": false,
+        "contains_target_rfp": false
+      },
+      "rag_judge": null,
+      "rag_judge_ok": null,
+      "judge_usage": null
+    },
+    {
+      "id": "a02_agg_top_skills",
+      "type": "aggregation_B",
+      "question": "Agregacja: top skills by people_count",
+      "effective_top_k": 5,
+      "baseline_mode": "structured_tools",
+      "graphrag_ok": false,
+      "graphrag_msg": "Missing expected skill tuple: {'skill': 'python', 'people_count': 2}",
+      "graphrag_out": {
+        "type": "aggregation_B_top_skills_by_people_count",
+        "filters": {
+          "location": null,
+          "seniority": null,
+          "limit": 20
+        },
+        "rows": [
+          {
+            "skill": "django",
+            "people_count": 34
+          },
+          {
+            "skill": "kubernetes",
+            "people_count": 33
+          },
+          {
+            "skill": "docker",
+            "people_count": 32
+          },
+          {
+            "skill": "redis",
+            "people_count": 31
+          },
+          {
+            "skill": "java",
+            "people_count": 30
+          },
+          {
+            "skill": "azure",
+            "people_count": 28
+          },
+          {
+            "skill": "aws",
+            "people_count": 27
+          },
+          {
+            "skill": "typescript",
+            "people_count": 26
+          },
+          {
+            "skill": "react",
+            "people_count": 25
+          },
+          {
+            "skill": "terraform",
+            "people_count": 25
+          },
+          {
+            "skill": "databricks",
+            "people_count": 24
+          },
+          {
+            "skill": "fastapi",
+            "people_count": 23
+          },
+          {
+            "skill": "postgresql",
+            "people_count": 22
+          },
+          {
+            "skill": "spring",
+            "people_count": 22
+          },
+          {
+            "skill": "python",
+            "people_count": 20
+          }
+        ],
+        "count": 15
+      },
+      "rag_out": {
+        "answer": "Top skills by people_count:\n- django: 34\n- kubernetes: 33\n- docker: 32\n- redis: 31\n- java: 30\n- azure: 28\n- aws: 27\n- typescript: 26\n- react: 25\n- terraform: 25\n- databricks: 24\n- fastapi: 23\n- postgresql: 22\n- spring: 22\n- python: 20",
+        "hits": [],
+        "error": null,
+        "usage": null
+      },
+      "retrieval": {
+        "hit_doc_ids": [],
+        "hit_source_types": [],
+        "target_person_id": null,
+        "target_rfp_id": null,
+        "contains_target_person": false,
+        "contains_target_rfp": false
+      },
+      "rag_judge": null,
+      "rag_judge_ok": null,
+      "judge_usage": null
+    },
+    {
+      "id": "r01_reasoning_match_rfp_001",
+      "type": "reasoning",
+      "question": "Dopasuj kandydatów do rfp_001 (>=0.5 FTE)",
+      "effective_top_k": 5,
+      "baseline_mode": "vector_rag",
+      "graphrag_ok": false,
+      "graphrag_msg": "exception: No requirements found for RFP: rfp_001",
+      "graphrag_out": {
+        "error": "No requirements found for RFP: rfp_001"
+      },
+      "rag_out": {
+        "answer": "Nie mogę dopasować kandydatów do rfp_001, ponieważ nie podano okna datowego (window) dla rfp_001 w kontekście. \n\nGdy podasz zakres dat (np. 2026-01-01..2026-03-31), mogę:\n- potraktować każdą linię ASSIGNMENTS jako rekord alokacji,\n- zliczyć łączny allocation_fte dla każdego kandydata za pokrywające się okresy,\n- obliczyć busy_fte = suma overlapping allocation_fte, a free_fte = 1.0 - busy_fte,\n- wskazać kandydatów z free_fte >= 0.5.",
+        "hits": [
+          {
+            "doc_id": "assignments_gen_001#chunk0",
+            "source_type": "assignment",
+            "score": 0.45705142617225647,
+            "path": "data/fixtures/generated/assignments_gen_001.json",
+            "text_excerpt": "ASSIGNMENTS (FTE allocations):\n- person_id=p_gen_001 project_id=proj_live_08 allocation_fte=0.25 window=2026-01-01..2026-03-20\n- person_id=p_gen_002 project_id=proj_live_02 allocation_fte=0.5 window=2026-01-21..2026-03-29\n- person_id=p_gen_003 project_id=proj_live_05 allocation_fte=0.75 window=2026-01-12..2026-03-05\n- person_id=p_gen_004 project_id=proj_live_06 allocation_fte=0.75 window=2026-01-28..2026-03-31\n- person_id=p_gen_005 project_id=proj_live_08 allocation_fte=1.0 window=2026-01-22..20…"
+          },
+          {
+            "doc_id": "assignments_gen_001",
+            "source_type": "assignment",
+            "score": 0.4529508948326111,
+            "path": "data/fixtures/generated/assignments_gen_001.json",
+            "text_excerpt": "ASSIGNMENTS (FTE allocations):\n- person_id=p_gen_038 project_id=proj_live_06 allocation_fte=0.75 window=2026-01-21..2026-03-27\n- person_id=p_gen_038 project_id=proj_live_06 allocation_fte=0.5 window=2026-02-04..2026-03-22\n- person_id=p_gen_039 project_id=proj_live_07 allocation_fte=0.5 window=2026-01-20..2026-03-12\n- person_id=p_gen_040 project_id=proj_live_05 allocation_fte=0.75 window=2026-02-09..2026-03-11\n- person_id=p_gen_042 project_id=proj_live_07 allocation_fte=0.75 window=2026-01-19..20…"
+          },
+          {
+            "doc_id": "assignments_gen_001#chunk1",
+            "source_type": "assignment",
+            "score": 0.45100855827331543,
+            "path": "data/fixtures/generated/assignments_gen_001.json",
+            "text_excerpt": "ocation_fte=0.25 window=2026-02-12..2026-03-23\n- person_id=p_gen_033 project_id=proj_live_01 allocation_fte=0.5 window=2026-02-06..2026-03-07\n- person_id=p_gen_034 project_id=proj_live_06 allocation_fte=0.75 window=2026-01-31..2026-03-31\n- person_id=p_gen_036 project_id=proj_live_05 allocation_fte=0.25 window=2026-01-15..2026-03-13\n- person_id=p_gen_036 project_id=proj_live_02 allocation_fte=0.25 window=2026-02-07..2026-03-31\n- person_id=p_gen_037 project_id=proj_live_01 allocation_fte=1.0 windo…"
+          },
+          {
+            "doc_id": "p_gen_043",
+            "source_type": "cv",
+            "score": 0.540599524974823,
+            "path": "data/fixtures/generated/cv_gen_043.json",
+            "text_excerpt": "PERSON: Piotr Kamińska (p_gen_043), seniority=staff, location=DE\nRATES: min=134 max=185\nSKILLS:\n- React level=expert years=11.9\n- Java level=expert years=7.8\n- PostgreSQL level=expert years=8.9\n- Kubernetes level=expert years=7.1\n- Docker level=expert years=10.9\n- Redis level=expert years=9.1\n- Django level=expert years=8.9\n- AWS level=expert years=9.5\n- TypeScript level=expert years=9.9\n- Azure level=expert years=9.1\nPROJECTS:\n- Project P_GEN_043-1 (proj_p_gen_043_01), domain=healthcare, client…"
+          },
+          {
+            "doc_id": "p_gen_039",
+            "source_type": "cv",
+            "score": 0.5353192090988159,
+            "path": "data/fixtures/generated/cv_gen_039.json",
+            "text_excerpt": "PERSON: Tomasz Kowalczyk (p_gen_039), seniority=mid, location=remote\nRATES: min=57 max=71\nSKILLS:\n- Java level=advanced years=2.4\n- Spring level=advanced years=4.8\n- PostgreSQL level=intermediate years=4.8\n- Kubernetes level=intermediate years=3.0\n- Django level=advanced years=2.3\n- Python level=advanced years=4.0\n- React level=intermediate years=4.3\nPROJECTS:\n- Project P_GEN_039-1 (proj_p_gen_039_01), domain=gov, client=EnergyCo, role=DevOps Engineer, 2020-08-25..2022-01-17\n- Project P_GEN_039-…"
+          },
+          {
+            "doc_id": "p_gen_032",
+            "source_type": "cv",
+            "score": 0.5299804210662842,
+            "path": "data/fixtures/generated/cv_gen_032.json",
+            "text_excerpt": "PERSON: Marek Kowalczyk (p_gen_032), seniority=mid, location=remote\nRATES: min=65 max=75\nSKILLS:\n- Java level=advanced years=3.9\n- FastAPI level=intermediate years=4.6\n- Django level=advanced years=2.1\n- Databricks level=intermediate years=2.6\n- PostgreSQL level=advanced years=2.2\n- React level=advanced years=2.6\n- Kubernetes level=intermediate years=2.8\nPROJECTS:\n- Project P_GEN_032-1 (proj_p_gen_032_01), domain=banking, client=Retail Corp, role=Data Engineer, 2020-02-18..2020-08-16\n- Project P…"
+          },
+          {
+            "doc_id": "p_gen_021",
+            "source_type": "cv",
+            "score": 0.5298320055007935,
+            "path": "data/fixtures/generated/cv_gen_021.json",
+            "text_excerpt": "PERSON: Marek Kamińska (p_gen_021), seniority=junior, location=remote\nRATES: min=35 max=47\nSKILLS:\n- Terraform level=intermediate years=1.3\n- Redis level=intermediate years=0.5\n- Kubernetes level=intermediate years=1.3\n- Azure level=basic years=0.5\n- Django level=intermediate years=1.9\nPROJECTS:\n- Project P_GEN_021-1 (proj_p_gen_021_01), domain=telecom, client=EnergyCo, role=DevOps Engineer, 2020-06-28..2021-08-22"
+          },
+          {
+            "doc_id": "p_gen_026",
+            "source_type": "cv",
+            "score": 0.5186667442321777,
+            "path": "data/fixtures/generated/cv_gen_026.json",
+            "text_excerpt": "PERSON: Piotr Kowalski (p_gen_026), seniority=senior, location=PL\nRATES: min=91 max=103\nSKILLS:\n- Java level=expert years=5.1\n- Django level=expert years=8.8\n- Spring level=expert years=8.7\n- Kubernetes level=advanced years=5.9\n- Docker level=expert years=5.2\n- Redis level=advanced years=7.0\n- TypeScript level=expert years=9.0\n- FastAPI level=advanced years=8.0\n- Terraform level=expert years=5.5\nPROJECTS:\n- Project P_GEN_026-1 (proj_p_gen_026_01), domain=energy, client=Bank Group, role=DevOps En…"
+          }
+        ],
+        "error": null,
+        "usage": {
+          "completion_tokens": 866,
+          "prompt_tokens": 3074,
+          "total_tokens": 3940,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 704,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        }
+      },
+      "retrieval": {
+        "hit_doc_ids": [
+          "assignments_gen_001#chunk0",
+          "assignments_gen_001",
+          "assignments_gen_001#chunk1",
+          "p_gen_043",
+          "p_gen_039",
+          "p_gen_032",
+          "p_gen_021",
+          "p_gen_026"
+        ],
+        "hit_source_types": [
+          "assignment",
+          "cv"
+        ],
+        "target_person_id": null,
+        "target_rfp_id": "rfp_001",
+        "contains_target_person": false,
+        "contains_target_rfp": false
+      },
+      "rag_judge": null,
+      "rag_judge_ok": null,
+      "judge_usage": null
+    },
+    {
+      "id": "s01_scenario_move_p001_to_rfp",
+      "type": "scenario",
+      "question": "Co jeśli przeniesiemy p_001 na rfp_001 na 0.5 FTE?",
+      "effective_top_k": 5,
+      "baseline_mode": "vector_rag",
+      "graphrag_ok": false,
+      "graphrag_msg": "exception: No time window provided and RFP has no start_date/end_date.",
+      "graphrag_out": {
+        "error": "No time window provided and RFP has no start_date/end_date."
+      },
+      "rag_out": {
+        "answer": "Krótko: w obecnym kontekście p_gen_001 ma 0.25 FTE do proj_live_08 w window 2026-01-01..2026-03-20. Jeśli przeniesiemy go na rfp_001 z 0.5 FTE, efekt zależy od tego, czy stare zlecenie zostaje anulowane (czyli jedna alokacja 0.5 FTE w tym samym oknie).\n\nDwie możliwe scenariusze:\n- Scenariusz A (przeniesienie bez duplikowania alokacji; stare zlecenie anulowane): \n  - busy_fte w oknie 2026-01-01..2026-03-20 = 0.5\n  - free_fte = 0.5\n  - osoba dostępna dla >= 0.5 FTE (free_fte >= 0.5) – tak, spełnia warunek przy progu 0.5 FTE.\n- Scenariusz B (przeniesienie, ale nadal istnieje stara alokacja 0.25 FTE): \n  - busy_fte w oknie = 0.25 + 0.5 = 0.75\n  - free_fte = 0.25\n  - nie byłaby dostępna dla 0.5 FTE (free_fte < 0.5).\n\nCo potrzebuję od Ciebie:\n- w jakim dokładnie oknie czasowym ma obowiązywać ten ruch (data start, data end)?\n- czy przeniesienie oznacza wyłączenie starego zlecenia (scenariusz A) czy jednoczesne utrzymanie obu alokacji (scenariusz B)?\n\nPo otrzymaniu tych informacji mogę wyliczyć faktyczny busy_fte i free_fte dla p_gen_001.",
+        "hits": [
+          {
+            "doc_id": "assignments_gen_001#chunk0",
+            "source_type": "assignment",
+            "score": 0.42355877161026,
+            "path": "data/fixtures/generated/assignments_gen_001.json",
+            "text_excerpt": "ASSIGNMENTS (FTE allocations):\n- person_id=p_gen_001 project_id=proj_live_08 allocation_fte=0.25 window=2026-01-01..2026-03-20\n- person_id=p_gen_002 project_id=proj_live_02 allocation_fte=0.5 window=2026-01-21..2026-03-29\n- person_id=p_gen_003 project_id=proj_live_05 allocation_fte=0.75 window=2026-01-12..2026-03-05\n- person_id=p_gen_004 project_id=proj_live_06 allocation_fte=0.75 window=2026-01-28..2026-03-31\n- person_id=p_gen_005 project_id=proj_live_08 allocation_fte=1.0 window=2026-01-22..20…"
+          },
+          {
+            "doc_id": "assignments_gen_001",
+            "source_type": "assignment",
+            "score": 0.409717321395874,
+            "path": "data/fixtures/generated/assignments_gen_001.json",
+            "text_excerpt": "ASSIGNMENTS (FTE allocations):\n- person_id=p_gen_038 project_id=proj_live_06 allocation_fte=0.75 window=2026-01-21..2026-03-27\n- person_id=p_gen_038 project_id=proj_live_06 allocation_fte=0.5 window=2026-02-04..2026-03-22\n- person_id=p_gen_039 project_id=proj_live_07 allocation_fte=0.5 window=2026-01-20..2026-03-12\n- person_id=p_gen_040 project_id=proj_live_05 allocation_fte=0.75 window=2026-02-09..2026-03-11\n- person_id=p_gen_042 project_id=proj_live_07 allocation_fte=0.75 window=2026-01-19..20…"
+          },
+          {
+            "doc_id": "assignments_gen_001#chunk1",
+            "source_type": "assignment",
+            "score": 0.40282681584358215,
+            "path": "data/fixtures/generated/assignments_gen_001.json",
+            "text_excerpt": "ocation_fte=0.25 window=2026-02-12..2026-03-23\n- person_id=p_gen_033 project_id=proj_live_01 allocation_fte=0.5 window=2026-02-06..2026-03-07\n- person_id=p_gen_034 project_id=proj_live_06 allocation_fte=0.75 window=2026-01-31..2026-03-31\n- person_id=p_gen_036 project_id=proj_live_05 allocation_fte=0.25 window=2026-01-15..2026-03-13\n- person_id=p_gen_036 project_id=proj_live_02 allocation_fte=0.25 window=2026-02-07..2026-03-31\n- person_id=p_gen_037 project_id=proj_live_01 allocation_fte=1.0 windo…"
+          },
+          {
+            "doc_id": "p_gen_043",
+            "source_type": "cv",
+            "score": 0.39627644419670105,
+            "path": "data/fixtures/generated/cv_gen_043.json",
+            "text_excerpt": "PERSON: Piotr Kamińska (p_gen_043), seniority=staff, location=DE\nRATES: min=134 max=185\nSKILLS:\n- React level=expert years=11.9\n- Java level=expert years=7.8\n- PostgreSQL level=expert years=8.9\n- Kubernetes level=expert years=7.1\n- Docker level=expert years=10.9\n- Redis level=expert years=9.1\n- Django level=expert years=8.9\n- AWS level=expert years=9.5\n- TypeScript level=expert years=9.9\n- Azure level=expert years=9.1\nPROJECTS:\n- Project P_GEN_043-1 (proj_p_gen_043_01), domain=healthcare, client…"
+          },
+          {
+            "doc_id": "p_gen_010",
+            "source_type": "cv",
+            "score": 0.391068696975708,
+            "path": "data/fixtures/generated/cv_gen_010.json",
+            "text_excerpt": "PERSON: Piotr Kowalczyk (p_gen_010), seniority=senior, location=PL\nRATES: min=92 max=131\nSKILLS:\n- TypeScript level=advanced years=8.8\n- FastAPI level=advanced years=5.0\n- Java level=expert years=7.6\n- Redis level=advanced years=7.6\n- Kubernetes level=advanced years=7.6\n- React level=expert years=4.5\n- Spring level=expert years=5.4\n- Databricks level=expert years=8.6\n- Docker level=expert years=6.1\nPROJECTS:\n- Project P_GEN_010-1 (proj_p_gen_010_01), domain=gov, client=Telco One, role=Data Engin…"
+          }
+        ],
+        "error": null,
+        "usage": {
+          "completion_tokens": 2333,
+          "prompt_tokens": 2469,
+          "total_tokens": 4802,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 1920,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        }
+      },
+      "retrieval": {
+        "hit_doc_ids": [
+          "assignments_gen_001#chunk0",
+          "assignments_gen_001",
+          "assignments_gen_001#chunk1",
+          "p_gen_043",
+          "p_gen_010"
+        ],
+        "hit_source_types": [
+          "assignment",
+          "cv"
+        ],
+        "target_person_id": "p_001",
+        "target_rfp_id": "rfp_001",
+        "contains_target_person": false,
+        "contains_target_rfp": false
+      },
+      "rag_judge": null,
+      "rag_judge_ok": null,
+      "judge_usage": null
+    },
+    {
+      "id": "e01_filter_location_pl",
+      "type": "filtering",
+      "question": "Pokaż osoby z PL",
+      "effective_top_k": 5,
+      "baseline_mode": "structured_tools",
+      "graphrag_ok": false,
+      "graphrag_msg": "Expected IDs ['p_001', 'p_002'], got ['p_gen_002', 'p_gen_006', 'p_gen_009', 'p_gen_010', 'p_gen_017', 'p_gen_024', 'p_gen_026', 'p_gen_031', 'p_gen_036', 'p_gen_041', 'p_gen_042', 'p_gen_045', 'p_gen_047', 'p_gen_049', 'p_gen_050']",
+      "graphrag_out": {
+        "filters": {
+          "seniority": null,
+          "location": "PL",
+          "max_rate": null,
+          "skills": null,
+          "skills_mode": "any",
+          "start_date": null,
+          "end_date": null,
+          "min_free_fte": 0.0,
+          "limit": 50
+        },
+        "results": [
+          {
+            "person_id": "p_gen_009",
+            "name": "Alicja Zieliński",
+            "seniority": "junior",
+            "location": "PL",
+            "rate_min": 36.0,
+            "rate_max": 48.0,
+            "skills": [
+              "kubernetes",
+              "terraform",
+              "typescript",
+              "aws",
+              "django"
+            ]
+          },
+          {
+            "person_id": "p_gen_050",
+            "name": "Julia Nowak",
+            "seniority": "junior",
+            "location": "PL",
+            "rate_min": 43.0,
+            "rate_max": 53.0,
+            "skills": [
+              "python",
+              "docker",
+              "django",
+              "azure",
+              "databricks"
+            ]
+          },
+          {
+            "person_id": "p_gen_041",
+            "name": "Piotr Zieliński",
+            "seniority": "mid",
+            "location": "PL",
+            "rate_min": 57.0,
+            "rate_max": 77.0,
+            "skills": [
+              "redis",
+              "azure",
+              "react",
+              "databricks",
+              "aws",
+              "django",
+              "docker"
+            ]
+          },
+          {
+            "person_id": "p_gen_042",
+            "name": "Marek Wójcik",
+            "seniority": "mid",
+            "location": "PL",
+            "rate_min": 67.0,
+            "rate_max": 81.0,
+            "skills": [
+              "postgresql",
+              "typescript",
+              "terraform",
+              "databricks",
+              "python",
+              "fastapi",
+              "django"
+            ]
+          },
+          {
+            "person_id": "p_gen_017",
+            "name": "Zuzanna Szymański",
+            "seniority": "mid",
+            "location": "PL",
+            "rate_min": 68.0,
+            "rate_max": 89.0,
+            "skills": [
+              "django",
+              "react",
+              "typescript",
+              "postgresql",
+              "terraform",
+              "java",
+              "kubernetes"
+            ]
+          },
+          {
+            "person_id": "p_gen_006",
+            "name": "Marek Wójcik",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 93.0,
+            "rate_max": 103.0,
+            "skills": [
+              "python",
+              "azure",
+              "kubernetes",
+              "redis",
+              "django",
+              "spring",
+              "fastapi",
+              "aws",
+              "typescript"
+            ]
+          },
+          {
+            "person_id": "p_gen_026",
+            "name": "Piotr Kowalski",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 91.0,
+            "rate_max": 103.0,
+            "skills": [
+              "terraform",
+              "fastapi",
+              "typescript",
+              "redis",
+              "docker",
+              "kubernetes",
+              "spring",
+              "django",
+              "java"
+            ]
+          },
+          {
+            "person_id": "p_gen_002",
+            "name": "Zuzanna Kamińska",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 97.0,
+            "rate_max": 116.0,
+            "skills": [
+              "java",
+              "python",
+              "redis",
+              "aws",
+              "azure",
+              "kubernetes",
+              "docker",
+              "react",
+              "spring"
+            ]
+          },
+          {
+            "person_id": "p_gen_049",
+            "name": "Alicja Wójcik",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 95.0,
+            "rate_max": 118.0,
+            "skills": [
+              "fastapi",
+              "kubernetes",
+              "redis",
+              "typescript",
+              "django",
+              "java",
+              "azure",
+              "python",
+              "react"
+            ]
+          },
+          {
+            "person_id": "p_gen_047",
+            "name": "Zuzanna Szymański",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 96.0,
+            "rate_max": 118.0,
+            "skills": [
+              "react",
+              "typescript",
+              "azure",
+              "redis",
+              "django",
+              "python",
+              "postgresql",
+              "docker",
+              "fastapi"
+            ]
+          },
+          {
+            "person_id": "p_gen_045",
+            "name": "Piotr Kamińska",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 99.0,
+            "rate_max": 130.0,
+            "skills": [
+              "typescript",
+              "azure",
+              "redis",
+              "terraform",
+              "fastapi",
+              "docker",
+              "kubernetes",
+              "aws",
+              "react"
+            ]
+          },
+          {
+            "person_id": "p_gen_024",
+            "name": "Kamil Wójcik",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 93.0,
+            "rate_max": 131.0,
+            "skills": [
+              "docker",
+              "typescript",
+              "redis",
+              "terraform",
+              "django",
+              "databricks",
+              "python",
+              "kubernetes",
+              "aws"
+            ]
+          },
+          {
+            "person_id": "p_gen_010",
+            "name": "Piotr Kowalczyk",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 92.0,
+            "rate_max": 131.0,
+            "skills": [
+              "docker",
+              "databricks",
+              "spring",
+              "react",
+              "kubernetes",
+              "redis",
+              "java",
+              "fastapi",
+              "typescript"
+            ]
+          },
+          {
+            "person_id": "p_gen_031",
+            "name": "Jan Kowalczyk",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 90.0,
+            "rate_max": 139.0,
+            "skills": [
+              "react",
+              "docker",
+              "terraform",
+              "postgresql",
+              "java",
+              "python",
+              "spring",
+              "aws",
+              "azure"
+            ]
+          },
+          {
+            "person_id": "p_gen_036",
+            "name": "Marek Kowalski",
+            "seniority": "staff",
+            "location": "PL",
+            "rate_min": 153.0,
+            "rate_max": 174.0,
+            "skills": [
+              "redis",
+              "azure",
+              "docker",
+              "postgresql",
+              "java",
+              "typescript",
+              "spring",
+              "kubernetes",
+              "python",
+              "aws"
+            ]
+          }
+        ],
+        "count": 15
+      },
+      "rag_out": {
+        "answer": "Oto osoby spełniające warunki:\n- p_gen_009\n- p_gen_050\n- p_gen_041\n- p_gen_042\n- p_gen_017\n- p_gen_006\n- p_gen_026\n- p_gen_002\n- p_gen_049\n- p_gen_047\n- p_gen_045\n- p_gen_024\n- p_gen_010\n- p_gen_031\n- p_gen_036",
+        "hits": [],
+        "error": null,
+        "usage": null
+      },
+      "retrieval": {
+        "hit_doc_ids": [],
+        "hit_source_types": [],
+        "target_person_id": null,
+        "target_rfp_id": null,
+        "contains_target_person": false,
+        "contains_target_rfp": false
+      },
+      "rag_judge": null,
+      "rag_judge_ok": null,
+      "judge_usage": null
+    },
+    {
+      "id": "e02_temporal_mid_free_in_window_should_be_empty",
+      "type": "temporal",
+      "question": "Kto z mid ma >=0.5 FTE w oknie 2026-01-15..2026-03-31?",
+      "effective_top_k": 5,
+      "baseline_mode": "structured_tools",
+      "graphrag_ok": false,
+      "graphrag_msg": "Expected IDs [], got ['p_gen_014', 'p_gen_015', 'p_gen_017', 'p_gen_018', 'p_gen_020', 'p_gen_022', 'p_gen_029', 'p_gen_030', 'p_gen_032', 'p_gen_034', 'p_gen_039', 'p_gen_041', 'p_gen_042', 'p_gen_046', 'p_gen_048']",
+      "graphrag_out": {
+        "window": {
+          "start_date": "2026-01-15",
+          "end_date": "2026-03-31"
+        },
+        "filters": {
+          "min_free_fte": 0.5,
+          "skill": null,
+          "seniority": "mid",
+          "location": null,
+          "max_rate": null,
+          "limit": 50
+        },
+        "results": [
+          {
+            "person_id": "p_gen_039",
+            "name": "Tomasz Kowalczyk",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 57.0,
+            "rate_max": 71.0
+          },
+          {
+            "person_id": "p_gen_022",
+            "name": "Kamil Wójcik",
+            "seniority": "mid",
+            "location": "DE",
+            "rate_min": 63.0,
+            "rate_max": 74.0
+          },
+          {
+            "person_id": "p_gen_032",
+            "name": "Marek Kowalczyk",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 65.0,
+            "rate_max": 75.0
+          },
+          {
+            "person_id": "p_gen_041",
+            "name": "Piotr Zieliński",
+            "seniority": "mid",
+            "location": "PL",
+            "rate_min": 57.0,
+            "rate_max": 77.0
+          },
+          {
+            "person_id": "p_gen_029",
+            "name": "Kamil Kowalczyk",
+            "seniority": "mid",
+            "location": "DE",
+            "rate_min": 60.0,
+            "rate_max": 81.0
+          },
+          {
+            "person_id": "p_gen_042",
+            "name": "Marek Wójcik",
+            "seniority": "mid",
+            "location": "PL",
+            "rate_min": 67.0,
+            "rate_max": 81.0
+          },
+          {
+            "person_id": "p_gen_015",
+            "name": "Julia Zieliński",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 72.0,
+            "rate_max": 83.0
+          },
+          {
+            "person_id": "p_gen_018",
+            "name": "Julia Kamińska",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 60.0,
+            "rate_max": 85.0
+          },
+          {
+            "person_id": "p_gen_046",
+            "name": "Tomasz Kowalski",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 58.0,
+            "rate_max": 85.0
+          },
+          {
+            "person_id": "p_gen_020",
+            "name": "Zuzanna Kamińska",
+            "seniority": "mid",
+            "location": "DE",
+            "rate_min": 70.0,
+            "rate_max": 85.0
+          },
+          {
+            "person_id": "p_gen_034",
+            "name": "Julia Kamińska",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 69.0,
+            "rate_max": 87.0
+          },
+          {
+            "person_id": "p_gen_030",
+            "name": "Anna Nowak",
+            "seniority": "mid",
+            "location": "DE",
+            "rate_min": 74.0,
+            "rate_max": 89.0
+          },
+          {
+            "person_id": "p_gen_048",
+            "name": "Marek Kowalski",
+            "seniority": "mid",
+            "location": "DE",
+            "rate_min": 69.0,
+            "rate_max": 89.0
+          },
+          {
+            "person_id": "p_gen_014",
+            "name": "Marek Wiśniewski",
+            "seniority": "mid",
+            "location": "DE",
+            "rate_min": 76.0,
+            "rate_max": 89.0
+          },
+          {
+            "person_id": "p_gen_017",
+            "name": "Zuzanna Szymański",
+            "seniority": "mid",
+            "location": "PL",
+            "rate_min": 68.0,
+            "rate_max": 89.0
+          }
+        ],
+        "count": 15
+      },
+      "rag_out": {
+        "answer": "Oto osoby z free_fte >= 0.5 w oknie 2026-01-15..2026-03-31:\n- p_gen_039\n- p_gen_022\n- p_gen_032\n- p_gen_041\n- p_gen_029\n- p_gen_042\n- p_gen_015\n- p_gen_018\n- p_gen_046\n- p_gen_020\n- p_gen_034\n- p_gen_030\n- p_gen_048\n- p_gen_014\n- p_gen_017",
+        "hits": [],
+        "error": null,
+        "usage": null
+      },
+      "retrieval": {
+        "hit_doc_ids": [],
+        "hit_source_types": [],
+        "target_person_id": null,
+        "target_rfp_id": null,
+        "contains_target_person": false,
+        "contains_target_rfp": false
+      },
+      "rag_judge": null,
+      "rag_judge_ok": null,
+      "judge_usage": null
+    },
+    {
+      "id": "e03_count_python_all_seniorities_feb_2026",
+      "type": "counting",
+      "question": "Ilu ludzi z Python jest dostępnych w lutym 2026 (>=0.5 FTE)?",
+      "effective_top_k": 5,
+      "baseline_mode": "structured_tools",
+      "graphrag_ok": false,
+      "graphrag_msg": "Expected count=1, got 20",
+      "graphrag_out": {
+        "count": 20,
+        "person_ids": [
+          "p_gen_001",
+          "p_gen_002",
+          "p_gen_003",
+          "p_gen_004",
+          "p_gen_006",
+          "p_gen_008",
+          "p_gen_012",
+          "p_gen_013",
+          "p_gen_015",
+          "p_gen_019",
+          "p_gen_024",
+          "p_gen_028",
+          "p_gen_031",
+          "p_gen_036",
+          "p_gen_039",
+          "p_gen_040",
+          "p_gen_042",
+          "p_gen_047",
+          "p_gen_049",
+          "p_gen_050"
+        ],
+        "filters": {
+          "skill": "Python",
+          "seniority": null,
+          "start_date": "2026-02-01",
+          "end_date": "2026-02-28",
+          "min_free_fte": 0.5
+        }
+      },
+      "rag_out": {
+        "answer": "Odpowiedź: 20 osób.\nPerson IDs: p_gen_001, p_gen_002, p_gen_003, p_gen_004, p_gen_006, p_gen_008, p_gen_012, p_gen_013, p_gen_015, p_gen_019, p_gen_024, p_gen_028, p_gen_031, p_gen_036, p_gen_039, p_gen_040, p_gen_042, p_gen_047, p_gen_049, p_gen_050",
+        "hits": [],
+        "error": null,
+        "usage": null
+      },
+      "retrieval": {
+        "hit_doc_ids": [],
+        "hit_source_types": [],
+        "target_person_id": null,
+        "target_rfp_id": null,
+        "contains_target_person": false,
+        "contains_target_rfp": false
+      },
+      "rag_judge": null,
+      "rag_judge_ok": null,
+      "judge_usage": null
+    },
+    {
+      "id": "e04_filter_python_rate_max_130",
+      "type": "filtering",
+      "question": "Pokaż osoby z Python i rate_max <= 130",
+      "effective_top_k": 5,
+      "baseline_mode": "structured_tools",
+      "graphrag_ok": false,
+      "graphrag_msg": "Expected IDs ['p_001'], got ['p_gen_001', 'p_gen_002', 'p_gen_006', 'p_gen_013', 'p_gen_015', 'p_gen_039', 'p_gen_040', 'p_gen_042', 'p_gen_047', 'p_gen_049', 'p_gen_050']",
+      "graphrag_out": {
+        "filters": {
+          "seniority": null,
+          "location": null,
+          "max_rate": 130,
+          "skills": [
+            "Python"
+          ],
+          "skills_mode": "any",
+          "start_date": null,
+          "end_date": null,
+          "min_free_fte": 0.0,
+          "limit": 50
+        },
+        "results": [
+          {
+            "person_id": "p_gen_050",
+            "name": "Julia Nowak",
+            "seniority": "junior",
+            "location": "PL",
+            "rate_min": 43.0,
+            "rate_max": 53.0,
+            "skills": [
+              "python",
+              "docker",
+              "django",
+              "azure",
+              "databricks"
+            ]
+          },
+          {
+            "person_id": "p_gen_039",
+            "name": "Tomasz Kowalczyk",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 57.0,
+            "rate_max": 71.0,
+            "skills": [
+              "react",
+              "python",
+              "django",
+              "kubernetes",
+              "postgresql",
+              "spring",
+              "java"
+            ]
+          },
+          {
+            "person_id": "p_gen_042",
+            "name": "Marek Wójcik",
+            "seniority": "mid",
+            "location": "PL",
+            "rate_min": 67.0,
+            "rate_max": 81.0,
+            "skills": [
+              "postgresql",
+              "typescript",
+              "terraform",
+              "databricks",
+              "python",
+              "fastapi",
+              "django"
+            ]
+          },
+          {
+            "person_id": "p_gen_015",
+            "name": "Julia Zieliński",
+            "seniority": "mid",
+            "location": "remote",
+            "rate_min": 72.0,
+            "rate_max": 83.0,
+            "skills": [
+              "django",
+              "spring",
+              "python",
+              "fastapi",
+              "databricks",
+              "kubernetes",
+              "typescript"
+            ]
+          },
+          {
+            "person_id": "p_gen_013",
+            "name": "Julia Wiśniewski",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 92.0,
+            "rate_max": 102.0,
+            "skills": [
+              "python",
+              "django",
+              "postgresql",
+              "databricks",
+              "docker",
+              "azure",
+              "react",
+              "spring",
+              "terraform"
+            ]
+          },
+          {
+            "person_id": "p_gen_006",
+            "name": "Marek Wójcik",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 93.0,
+            "rate_max": 103.0,
+            "skills": [
+              "python",
+              "azure",
+              "kubernetes",
+              "redis",
+              "django",
+              "spring",
+              "fastapi",
+              "aws",
+              "typescript"
+            ]
+          },
+          {
+            "person_id": "p_gen_040",
+            "name": "Anna Kamińska",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 93.0,
+            "rate_max": 104.0,
+            "skills": [
+              "fastapi",
+              "django",
+              "terraform",
+              "python",
+              "redis",
+              "docker",
+              "spring",
+              "java",
+              "react"
+            ]
+          },
+          {
+            "person_id": "p_gen_002",
+            "name": "Zuzanna Kamińska",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 97.0,
+            "rate_max": 116.0,
+            "skills": [
+              "java",
+              "python",
+              "redis",
+              "aws",
+              "azure",
+              "kubernetes",
+              "docker",
+              "react",
+              "spring"
+            ]
+          },
+          {
+            "person_id": "p_gen_049",
+            "name": "Alicja Wójcik",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 95.0,
+            "rate_max": 118.0,
+            "skills": [
+              "fastapi",
+              "kubernetes",
+              "redis",
+              "typescript",
+              "django",
+              "java",
+              "azure",
+              "python",
+              "react"
+            ]
+          },
+          {
+            "person_id": "p_gen_047",
+            "name": "Zuzanna Szymański",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 96.0,
+            "rate_max": 118.0,
+            "skills": [
+              "react",
+              "typescript",
+              "azure",
+              "redis",
+              "django",
+              "python",
+              "postgresql",
+              "docker",
+              "fastapi"
+            ]
+          },
+          {
+            "person_id": "p_gen_001",
+            "name": "Alicja Wiśniewski",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 111.0,
+            "rate_max": 127.0,
+            "skills": [
+              "python",
+              "java",
+              "aws",
+              "databricks",
+              "terraform",
+              "docker",
+              "spring",
+              "typescript",
+              "kubernetes"
+            ]
+          }
+        ],
+        "count": 11
+      },
+      "rag_out": {
+        "answer": "Oto osoby spełniające warunki:\n- p_gen_050\n- p_gen_039\n- p_gen_042\n- p_gen_015\n- p_gen_013\n- p_gen_006\n- p_gen_040\n- p_gen_002\n- p_gen_049\n- p_gen_047\n- p_gen_001",
+        "hits": [],
+        "error": null,
+        "usage": null
+      },
+      "retrieval": {
+        "hit_doc_ids": [],
+        "hit_source_types": [],
+        "target_person_id": null,
+        "target_rfp_id": null,
+        "contains_target_person": false,
+        "contains_target_rfp": false
+      },
+      "rag_judge": null,
+      "rag_judge_ok": null,
+      "judge_usage": null
+    },
+    {
+      "id": "e05_agg_top_skills_senior_only",
+      "type": "aggregation_B",
+      "question": "Top skills tylko dla seniorów",
+      "effective_top_k": 5,
+      "baseline_mode": "structured_tools",
+      "graphrag_ok": false,
+      "graphrag_msg": "Missing expected skill tuple: {'skill': 'python', 'people_count': 2}",
+      "graphrag_out": {
+        "type": "aggregation_B_top_skills_by_people_count",
+        "filters": {
+          "location": null,
+          "seniority": "senior",
+          "limit": 20
+        },
+        "rows": [
+          {
+            "skill": "docker",
+            "people_count": 18
+          },
+          {
+            "skill": "redis",
+            "people_count": 18
+          },
+          {
+            "skill": "kubernetes",
+            "people_count": 17
+          },
+          {
+            "skill": "java",
+            "people_count": 15
+          },
+          {
+            "skill": "terraform",
+            "people_count": 15
+          },
+          {
+            "skill": "typescript",
+            "people_count": 15
+          },
+          {
+            "skill": "aws",
+            "people_count": 14
+          },
+          {
+            "skill": "azure",
+            "people_count": 13
+          },
+          {
+            "skill": "django",
+            "people_count": 13
+          },
+          {
+            "skill": "fastapi",
+            "people_count": 13
+          },
+          {
+            "skill": "react",
+            "people_count": 13
+          },
+          {
+            "skill": "spring",
+            "people_count": 13
+          },
+          {
+            "skill": "python",
+            "people_count": 12
+          },
+          {
+            "skill": "databricks",
+            "people_count": 9
+          },
+          {
+            "skill": "postgresql",
+            "people_count": 9
+          }
+        ],
+        "count": 15
+      },
+      "rag_out": {
+        "answer": "Top skills by people_count:\n- docker: 18\n- redis: 18\n- kubernetes: 17\n- java: 15\n- terraform: 15\n- typescript: 15\n- aws: 14\n- azure: 13\n- django: 13\n- fastapi: 13\n- react: 13\n- spring: 13\n- python: 12\n- databricks: 9\n- postgresql: 9",
+        "hits": [],
+        "error": null,
+        "usage": null
+      },
+      "retrieval": {
+        "hit_doc_ids": [],
+        "hit_source_types": [],
+        "target_person_id": null,
+        "target_rfp_id": null,
+        "contains_target_person": false,
+        "contains_target_rfp": false
+      },
+      "rag_judge": null,
+      "rag_judge_ok": null,
+      "judge_usage": null
+    }
+  ]
+}

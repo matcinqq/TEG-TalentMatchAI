@@ -1,0 +1,287 @@
+version: 1
+dataset: fixtures_v1
+notes: >
+  Evaluation set for TalentMatch. GraphRAG is executed via deterministic handlers.
+  Naive RAG is executed via baseline_rag.answer.rag_answer() and compared qualitatively.
+
+cases:
+
+  # -------------------------
+  # COUNTING (liczenie)
+  # -------------------------
+  - id: c01_count_senior_python_feb_2026
+    type: counting
+    question: "Ilu senior Python dostępnych w oknie 2026-02-01..2026-02-28 z min 0.5 FTE?"
+    graphrag:
+      params:
+        skill: "Python"
+        seniority: "senior"
+        start_date: "2026-02-01"
+        end_date: "2026-02-28"
+        min_free_fte: 0.5
+      expect:
+        count: 1
+        person_ids_any_order: ["p_001"]
+
+  - id: c02_count_any_aws_max_rate_100_window
+    type: counting
+    question: "Ilu ludzi z AWS ma >=0.5 FTE w oknie 2026-01-15..2026-03-31?"
+    graphrag:
+      params:
+        skill: "AWS"
+        seniority: null
+        start_date: "2026-01-15"
+        end_date: "2026-03-31"
+        min_free_fte: 0.5
+      expect:
+        count: 1
+        person_ids_any_order: ["p_001"]
+
+  # -------------------------
+  # TEMPORAL (zapytania czasowe)
+  # -------------------------
+  - id: t01_temporal_python_rfp_window
+    type: temporal
+    question: "Kto ma >=0.5 FTE i Python w oknie 2026-01-15..2026-03-31?"
+    graphrag:
+      params:
+        start_date: "2026-01-15"
+        end_date: "2026-03-31"
+        min_free_fte: 0.5
+        skill: "Python"
+        limit: 50
+        include_debug: true
+      expect:
+        person_ids_any_order: ["p_001"]
+
+  - id: t02_temporal_any_free_fte_1_feb
+    type: temporal
+    question: "Kto ma 1.0 FTE wolne w lutym 2026?"
+    graphrag:
+      params:
+        start_date: "2026-02-01"
+        end_date: "2026-02-28"
+        min_free_fte: 1.0
+        skill: null
+        limit: 50
+        include_debug: false
+      expect:
+        person_ids_any_order: ["p_001"]
+
+  # -------------------------
+  # FILTERING (filtrowanie)
+  # -------------------------
+  - id: f01_filter_aws_rate_100
+    type: filtering
+    question: "Pokaż osoby z AWS i rate_max <= 100"
+    graphrag:
+      params:
+        seniority: null
+        location: null
+        max_rate: 100
+        skills: ["AWS"]
+        skills_mode: "any"
+        start_date: null
+        end_date: null
+        min_free_fte: 0.0
+        limit: 50
+        include_debug: true
+      expect:
+        person_ids_any_order: ["p_001", "p_002"]
+
+  - id: f02_filter_python_senior
+    type: filtering
+    question: "Pokaż seniorów z Python"
+    graphrag:
+      params:
+        seniority: "senior"
+        location: null
+        max_rate: null
+        skills: ["Python"]
+        skills_mode: "any"
+        start_date: null
+        end_date: null
+        min_free_fte: 0.0
+        limit: 50
+        include_debug: false
+      expect:
+        person_ids_any_order: ["p_001", "p_003"]
+
+  - id: f03_filter_aws_rate_100_and_free_window
+    type: filtering
+    question: "Pokaż osoby z AWS, max 100, i >=0.5 FTE w oknie 2026-01-15..2026-03-31"
+    graphrag:
+      params:
+        seniority: null
+        location: null
+        max_rate: 100
+        skills: ["AWS"]
+        skills_mode: "any"
+        start_date: "2026-01-15"
+        end_date: "2026-03-31"
+        min_free_fte: 0.5
+        limit: 50
+        include_debug: true
+      expect:
+        person_ids_any_order: ["p_001"]
+
+  # -------------------------
+  # AGGREGATION (agregacja)
+  # -------------------------
+  - id: a01_agg_rates_by_seniority
+    type: aggregation_A
+    question: "Agregacja: avg/min/max rate_max per seniority"
+    graphrag:
+      params:
+        location: null
+        seniority: null
+      expect:
+        # We assert rows contain these seniorities with counts
+        contains:
+          - seniority: "senior"
+            people_count: 2
+          - seniority: "mid"
+            people_count: 1
+
+  - id: a02_agg_top_skills
+    type: aggregation_B
+    question: "Agregacja: top skills by people_count"
+    graphrag:
+      params:
+        location: null
+        seniority: null
+        limit: 20
+      expect:
+        # skills are normalized to lowercase in graph
+        contains_skills:
+          - skill: "python"
+            people_count: 2
+          - skill: "aws"
+            people_count: 2
+
+  # -------------------------
+  # REASONING (matching)
+  # -------------------------
+  - id: r01_reasoning_match_rfp_001
+    type: reasoning
+    question: "Dopasuj kandydatów do rfp_001 (>=0.5 FTE)"
+    graphrag:
+      params:
+        rfp_id: "rfp_001"
+        start_date: null
+        end_date: null
+        min_free_fte: 0.5
+        top_k: 5
+        location: null
+        seniority: null
+        max_rate: null
+        include_debug: true
+      expect:
+        top1_person_id: "p_001"
+
+  # -------------------------
+  # SCENARIO (what-if)
+  # -------------------------
+  - id: s01_scenario_move_p001_to_rfp
+    type: scenario
+    question: "Co jeśli przeniesiemy p_001 na rfp_001 na 0.5 FTE?"
+    graphrag:
+      params:
+        person_id: "p_001"
+        rfp_id: "rfp_001"
+        start_date: null
+        end_date: null
+        rfp_allocation: 0.5
+        from_project_id: "proj_001"
+        remove_from_project_allocation: 0.5
+        project_min_capacity_after: 0.5
+        backfill_min_free_fte: 0.5
+        backfill_max_rate: null
+        backfill_location: null
+        backfill_seniority: null
+        top_backfill: 5
+      expect:
+        person_after_free_fte: 0.5
+
+  # -------------------------
+  # Extra: sanity / edge cases
+  # -------------------------
+  - id: e01_filter_location_pl
+    type: filtering
+    question: "Pokaż osoby z PL"
+    graphrag:
+      params:
+        seniority: null
+        location: "PL"
+        max_rate: null
+        skills: null
+        skills_mode: "any"
+        start_date: null
+        end_date: null
+        min_free_fte: 0.0
+        limit: 50
+        include_debug: false
+      expect:
+        person_ids_any_order: ["p_001", "p_002"]
+
+  - id: e02_temporal_mid_free_in_window_should_be_empty
+    type: temporal
+    question: "Kto z mid ma >=0.5 FTE w oknie 2026-01-15..2026-03-31?"
+    graphrag:
+      params:
+        start_date: "2026-01-15"
+        end_date: "2026-03-31"
+        min_free_fte: 0.5
+        skill: null
+        seniority: "mid"
+        location: null
+        max_rate: null
+        limit: 50
+        include_debug: false
+      expect:
+        person_ids_any_order: []
+
+  - id: e03_count_python_all_seniorities_feb_2026
+    type: counting
+    question: "Ilu ludzi z Python jest dostępnych w lutym 2026 (>=0.5 FTE)?"
+    graphrag:
+      params:
+        skill: "Python"
+        seniority: null
+        start_date: "2026-02-01"
+        end_date: "2026-02-28"
+        min_free_fte: 0.5
+      expect:
+        count: 1
+        person_ids_any_order: ["p_001"]
+
+  - id: e04_filter_python_rate_max_130
+    type: filtering
+    question: "Pokaż osoby z Python i rate_max <= 130"
+    graphrag:
+      params:
+        seniority: null
+        location: null
+        max_rate: 130
+        skills: ["Python"]
+        skills_mode: "any"
+        start_date: null
+        end_date: null
+        min_free_fte: 0.0
+        limit: 50
+        include_debug: false
+      expect:
+        person_ids_any_order: ["p_001"]
+
+  - id: e05_agg_top_skills_senior_only
+    type: aggregation_B
+    question: "Top skills tylko dla seniorów"
+    graphrag:
+      params:
+        location: null
+        seniority: "senior"
+        limit: 20
+      expect:
+        contains_skills:
+          - skill: "python"
+            people_count: 2

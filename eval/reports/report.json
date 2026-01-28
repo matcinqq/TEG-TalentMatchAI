@@ -1,0 +1,634 @@
+{
+  "suite": {
+    "version": 1,
+    "dataset": "fixtures_v1",
+    "cases": 16
+  },
+  "graphrag_passed": 14,
+  "graphrag_failed": 2,
+  "graphrag_pass_rate": 0.875,
+  "env": {
+    "azure_chat_deployment": "gpt-5-nano",
+    "azure_embedding_deployment": "text-embedding-3-large"
+  },
+  "results": [
+    {
+      "id": "c01_count_senior_python_feb_2026",
+      "type": "counting",
+      "question": "Ilu senior Python dostępnych w oknie 2026-02-01..2026-02-28 z min 0.5 FTE?",
+      "graphrag_ok": true,
+      "graphrag_msg": "ok",
+      "graphrag_out": {
+        "count": 1,
+        "person_ids": [
+          "p_001"
+        ],
+        "filters": {
+          "skill": "Python",
+          "seniority": "senior",
+          "start_date": "2026-02-01",
+          "end_date": "2026-02-28",
+          "min_free_fte": 0.5
+        }
+      },
+      "rag_out": {
+        "error": "Connection error."
+      }
+    },
+    {
+      "id": "c02_count_any_aws_max_rate_100_window",
+      "type": "counting",
+      "question": "Ilu ludzi z AWS ma >=0.5 FTE w oknie 2026-01-15..2026-03-31?",
+      "graphrag_ok": true,
+      "graphrag_msg": "ok",
+      "graphrag_out": {
+        "count": 1,
+        "person_ids": [
+          "p_001"
+        ],
+        "filters": {
+          "skill": "AWS",
+          "seniority": null,
+          "start_date": "2026-01-15",
+          "end_date": "2026-03-31",
+          "min_free_fte": 0.5
+        }
+      },
+      "rag_out": {
+        "error": "Connection error."
+      }
+    },
+    {
+      "id": "t01_temporal_python_rfp_window",
+      "type": "temporal",
+      "question": "Kto ma >=0.5 FTE i Python w oknie 2026-01-15..2026-03-31?",
+      "graphrag_ok": true,
+      "graphrag_msg": "ok",
+      "graphrag_out": {
+        "window": {
+          "start_date": "2026-01-15",
+          "end_date": "2026-03-31"
+        },
+        "filters": {
+          "min_free_fte": 0.5,
+          "skill": "Python",
+          "seniority": null,
+          "location": null,
+          "max_rate": null,
+          "limit": 50
+        },
+        "results": [
+          {
+            "person_id": "p_001",
+            "name": "Jan Kowalski",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 80,
+            "rate_max": 120,
+            "allocated_fte": 0,
+            "free_fte": 1.0,
+            "active_project_ids": []
+          }
+        ],
+        "count": 1
+      },
+      "rag_out": {
+        "error": "Connection error."
+      }
+    },
+    {
+      "id": "t02_temporal_any_free_fte_1_feb",
+      "type": "temporal",
+      "question": "Kto ma 1.0 FTE wolne w lutym 2026?",
+      "graphrag_ok": true,
+      "graphrag_msg": "ok",
+      "graphrag_out": {
+        "window": {
+          "start_date": "2026-02-01",
+          "end_date": "2026-02-28"
+        },
+        "filters": {
+          "min_free_fte": 1.0,
+          "skill": null,
+          "seniority": null,
+          "location": null,
+          "max_rate": null,
+          "limit": 50
+        },
+        "results": [
+          {
+            "person_id": "p_001",
+            "name": "Jan Kowalski",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 80,
+            "rate_max": 120
+          }
+        ],
+        "count": 1
+      },
+      "rag_out": {
+        "error": "Connection error."
+      }
+    },
+    {
+      "id": "f01_filter_aws_rate_100",
+      "type": "filtering",
+      "question": "Pokaż osoby z AWS i rate_max <= 100",
+      "graphrag_ok": false,
+      "graphrag_msg": "Expected IDs ['p_001', 'p_002'], got ['p_002']",
+      "graphrag_out": {
+        "filters": {
+          "seniority": null,
+          "location": null,
+          "max_rate": 100,
+          "skills": [
+            "AWS"
+          ],
+          "skills_mode": "any",
+          "start_date": null,
+          "end_date": null,
+          "min_free_fte": 0.0,
+          "limit": 50
+        },
+        "results": [
+          {
+            "person_id": "p_002",
+            "name": "Anna Nowak",
+            "seniority": "mid",
+            "location": "PL",
+            "rate_min": 60,
+            "rate_max": 90,
+            "skills": [
+              "aws",
+              "react",
+              "javascript"
+            ],
+            "allocated_fte": 0,
+            "free_fte": 1.0
+          }
+        ],
+        "count": 1
+      },
+      "rag_out": {
+        "error": "Connection error."
+      }
+    },
+    {
+      "id": "f02_filter_python_senior",
+      "type": "filtering",
+      "question": "Pokaż seniorów z Python",
+      "graphrag_ok": true,
+      "graphrag_msg": "ok",
+      "graphrag_out": {
+        "filters": {
+          "seniority": "senior",
+          "location": null,
+          "max_rate": null,
+          "skills": [
+            "Python"
+          ],
+          "skills_mode": "any",
+          "start_date": null,
+          "end_date": null,
+          "min_free_fte": 0.0,
+          "limit": 50
+        },
+        "results": [
+          {
+            "person_id": "p_001",
+            "name": "Jan Kowalski",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 80,
+            "rate_max": 120,
+            "skills": [
+              "postgresql",
+              "aws",
+              "python"
+            ]
+          },
+          {
+            "person_id": "p_003",
+            "name": "Marek Zieliński",
+            "seniority": "senior",
+            "location": "DE",
+            "rate_min": 100,
+            "rate_max": 150,
+            "skills": [
+              "machine learning",
+              "sql",
+              "python"
+            ]
+          }
+        ],
+        "count": 2
+      },
+      "rag_out": {
+        "error": "'AzureChatConfig' object has no attribute 'temperature'"
+      }
+    },
+    {
+      "id": "f03_filter_aws_rate_100_and_free_window",
+      "type": "filtering",
+      "question": "Pokaż osoby z AWS, max 100, i >=0.5 FTE w oknie 2026-01-15..2026-03-31",
+      "graphrag_ok": false,
+      "graphrag_msg": "Expected IDs ['p_001'], got []",
+      "graphrag_out": {
+        "filters": {
+          "seniority": null,
+          "location": null,
+          "max_rate": 100,
+          "skills": [
+            "AWS"
+          ],
+          "skills_mode": "any",
+          "start_date": "2026-01-15",
+          "end_date": "2026-03-31",
+          "min_free_fte": 0.5,
+          "limit": 50
+        },
+        "results": [],
+        "count": 0
+      },
+      "rag_out": {
+        "error": "'AzureChatConfig' object has no attribute 'temperature'"
+      }
+    },
+    {
+      "id": "a01_agg_rates_by_seniority",
+      "type": "aggregation_A",
+      "question": "Agregacja: avg/min/max rate_max per seniority",
+      "graphrag_ok": true,
+      "graphrag_msg": "ok",
+      "graphrag_out": {
+        "type": "aggregation_A_rates_by_seniority",
+        "filters": {
+          "location": null,
+          "seniority": null
+        },
+        "rows": [
+          {
+            "seniority": "senior",
+            "people_count": 2,
+            "avg_rate_max": 135.0,
+            "min_rate_max": 120,
+            "max_rate_max": 150
+          },
+          {
+            "seniority": "mid",
+            "people_count": 1,
+            "avg_rate_max": 90.0,
+            "min_rate_max": 90,
+            "max_rate_max": 90
+          }
+        ],
+        "count": 2
+      },
+      "rag_out": {
+        "error": "'AzureChatConfig' object has no attribute 'temperature'"
+      }
+    },
+    {
+      "id": "a02_agg_top_skills",
+      "type": "aggregation_B",
+      "question": "Agregacja: top skills by people_count",
+      "graphrag_ok": true,
+      "graphrag_msg": "ok",
+      "graphrag_out": {
+        "type": "aggregation_B_top_skills_by_people_count",
+        "filters": {
+          "location": null,
+          "seniority": null,
+          "limit": 20
+        },
+        "rows": [
+          {
+            "skill": "aws",
+            "people_count": 2
+          },
+          {
+            "skill": "python",
+            "people_count": 2
+          },
+          {
+            "skill": "javascript",
+            "people_count": 1
+          },
+          {
+            "skill": "machine learning",
+            "people_count": 1
+          },
+          {
+            "skill": "postgresql",
+            "people_count": 1
+          },
+          {
+            "skill": "react",
+            "people_count": 1
+          },
+          {
+            "skill": "sql",
+            "people_count": 1
+          }
+        ],
+        "count": 7
+      },
+      "rag_out": {
+        "error": "'AzureChatConfig' object has no attribute 'temperature'"
+      }
+    },
+    {
+      "id": "r01_reasoning_match_rfp_001",
+      "type": "reasoning",
+      "question": "Dopasuj kandydatów do rfp_001 (>=0.5 FTE)",
+      "graphrag_ok": true,
+      "graphrag_msg": "ok",
+      "graphrag_out": {
+        "rfp_id": "rfp_001",
+        "window": {
+          "start_date": "2026-01-15",
+          "end_date": "2026-03-31"
+        },
+        "filters": {
+          "min_free_fte": 0.5,
+          "location": null,
+          "seniority": null,
+          "max_rate": null,
+          "top_k": 5
+        },
+        "requirements": [
+          {
+            "skill": "aws",
+            "priority": "nice_to_have",
+            "min_years": 2,
+            "level": "intermediate",
+            "count": 1
+          },
+          {
+            "skill": "python",
+            "priority": "required",
+            "min_years": 3,
+            "level": "advanced",
+            "count": 2
+          }
+        ],
+        "results": [
+          {
+            "person_id": "p_001",
+            "name": "Jan Kowalski",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 80,
+            "rate_max": 120,
+            "free_fte": 1.0,
+            "score": 1.0,
+            "coverage_required": 1.0,
+            "coverage_nice": 1.0,
+            "satisfied_required": [
+              "python"
+            ],
+            "missing_required": [],
+            "satisfied_nice": [
+              "aws"
+            ],
+            "missing_nice": [],
+            "allocated_fte": 0.0,
+            "skills": [
+              "aws",
+              "postgresql",
+              "python"
+            ]
+          }
+        ],
+        "count": 1,
+        "candidates_considered": 2
+      },
+      "rag_out": {
+        "error": "'AzureChatConfig' object has no attribute 'temperature'"
+      }
+    },
+    {
+      "id": "s01_scenario_move_p001_to_rfp",
+      "type": "scenario",
+      "question": "Co jeśli przeniesiemy p_001 na rfp_001 na 0.5 FTE?",
+      "graphrag_ok": true,
+      "graphrag_msg": "ok",
+      "graphrag_out": {
+        "scenario": "move_person_to_rfp",
+        "input": {
+          "person_id": "p_001",
+          "rfp_id": "rfp_001",
+          "start_date": "2026-01-15",
+          "end_date": "2026-03-31",
+          "rfp_allocation": 0.5,
+          "from_project_id": "proj_001",
+          "remove_from_project_allocation": 0.5
+        },
+        "person_before": {
+          "assignments_in_window": [],
+          "allocated_fte": 0.0,
+          "free_fte": 1.0
+        },
+        "person_after": {
+          "assignments_in_window_adjusted": [],
+          "rfp_allocation_added": 0.5,
+          "allocated_fte": 0.5,
+          "free_fte": 0.5
+        },
+        "project_impact": null,
+        "rfp_required_skills": [
+          "python"
+        ],
+        "backfill_suggestions": [],
+        "risks": []
+      },
+      "rag_out": {
+        "error": "'AzureChatConfig' object has no attribute 'temperature'"
+      }
+    },
+    {
+      "id": "e01_filter_location_pl",
+      "type": "filtering",
+      "question": "Pokaż osoby z PL",
+      "graphrag_ok": true,
+      "graphrag_msg": "ok",
+      "graphrag_out": {
+        "filters": {
+          "seniority": null,
+          "location": "PL",
+          "max_rate": null,
+          "skills": null,
+          "skills_mode": "any",
+          "start_date": null,
+          "end_date": null,
+          "min_free_fte": 0.0,
+          "limit": 50
+        },
+        "results": [
+          {
+            "person_id": "p_002",
+            "name": "Anna Nowak",
+            "seniority": "mid",
+            "location": "PL",
+            "rate_min": 60,
+            "rate_max": 90,
+            "skills": [
+              "aws",
+              "react",
+              "javascript"
+            ]
+          },
+          {
+            "person_id": "p_001",
+            "name": "Jan Kowalski",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 80,
+            "rate_max": 120,
+            "skills": [
+              "postgresql",
+              "aws",
+              "python"
+            ]
+          }
+        ],
+        "count": 2
+      },
+      "rag_out": {
+        "error": "'AzureChatConfig' object has no attribute 'temperature'"
+      }
+    },
+    {
+      "id": "e02_temporal_mid_free_in_window_should_be_empty",
+      "type": "temporal",
+      "question": "Kto z mid ma >=0.5 FTE w oknie 2026-01-15..2026-03-31?",
+      "graphrag_ok": true,
+      "graphrag_msg": "ok",
+      "graphrag_out": {
+        "window": {
+          "start_date": "2026-01-15",
+          "end_date": "2026-03-31"
+        },
+        "filters": {
+          "min_free_fte": 0.5,
+          "skill": null,
+          "seniority": "mid",
+          "location": null,
+          "max_rate": null,
+          "limit": 50
+        },
+        "results": [],
+        "count": 0
+      },
+      "rag_out": {
+        "error": "'AzureChatConfig' object has no attribute 'temperature'"
+      }
+    },
+    {
+      "id": "e03_count_python_all_seniorities_feb_2026",
+      "type": "counting",
+      "question": "Ilu ludzi z Python jest dostępnych w lutym 2026 (>=0.5 FTE)?",
+      "graphrag_ok": true,
+      "graphrag_msg": "ok",
+      "graphrag_out": {
+        "count": 1,
+        "person_ids": [
+          "p_001"
+        ],
+        "filters": {
+          "skill": "Python",
+          "seniority": null,
+          "start_date": "2026-02-01",
+          "end_date": "2026-02-28",
+          "min_free_fte": 0.5
+        }
+      },
+      "rag_out": {
+        "error": "'AzureChatConfig' object has no attribute 'temperature'"
+      }
+    },
+    {
+      "id": "e04_filter_python_rate_max_130",
+      "type": "filtering",
+      "question": "Pokaż osoby z Python i rate_max <= 130",
+      "graphrag_ok": true,
+      "graphrag_msg": "ok",
+      "graphrag_out": {
+        "filters": {
+          "seniority": null,
+          "location": null,
+          "max_rate": 130,
+          "skills": [
+            "Python"
+          ],
+          "skills_mode": "any",
+          "start_date": null,
+          "end_date": null,
+          "min_free_fte": 0.0,
+          "limit": 50
+        },
+        "results": [
+          {
+            "person_id": "p_001",
+            "name": "Jan Kowalski",
+            "seniority": "senior",
+            "location": "PL",
+            "rate_min": 80,
+            "rate_max": 120,
+            "skills": [
+              "postgresql",
+              "aws",
+              "python"
+            ]
+          }
+        ],
+        "count": 1
+      },
+      "rag_out": {
+        "error": "'AzureChatConfig' object has no attribute 'temperature'"
+      }
+    },
+    {
+      "id": "e05_agg_top_skills_senior_only",
+      "type": "aggregation_B",
+      "question": "Top skills tylko dla seniorów",
+      "graphrag_ok": true,
+      "graphrag_msg": "ok",
+      "graphrag_out": {
+        "type": "aggregation_B_top_skills_by_people_count",
+        "filters": {
+          "location": null,
+          "seniority": "senior",
+          "limit": 20
+        },
+        "rows": [
+          {
+            "skill": "python",
+            "people_count": 2
+          },
+          {
+            "skill": "aws",
+            "people_count": 1
+          },
+          {
+            "skill": "machine learning",
+            "people_count": 1
+          },
+          {
+            "skill": "postgresql",
+            "people_count": 1
+          },
+          {
+            "skill": "sql",
+            "people_count": 1
+          }
+        ],
+        "count": 5
+      },
+      "rag_out": {
+        "error": "'AzureChatConfig' object has no attribute 'temperature'"
+      }
+    }
+  ]
+}

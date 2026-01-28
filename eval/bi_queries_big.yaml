@@ -1,0 +1,101 @@
+version: 1
+dataset: generated_v1
+
+cases:
+  - id: big_count_python_feb
+    type: counting
+    question: "Ilu ludzi z Python ma >=0.5 FTE w lutym 2026?"
+    graphrag:
+      params:
+        skill: "Python"
+        seniority: null
+        start_date: "2026-02-01"
+        end_date: "2026-02-28"
+        min_free_fte: 0.5
+      expect:
+        min_count: 5
+
+  - id: big_filter_aws_rate_120
+    type: filtering
+    question: "Pokaż osoby z AWS i rate_max <= 120"
+    graphrag:
+      params:
+        seniority: null
+        location: null
+        max_rate: 120
+        skills: ["AWS"]
+        skills_mode: "any"
+        start_date: null
+        end_date: null
+        min_free_fte: 0.0
+        limit: 50
+        include_debug: false
+      expect:
+        min_results: 5
+
+  - id: big_temporal_any_free_half_q1
+    type: temporal
+    question: "Kto ma >=0.5 FTE wolne w oknie 2026-01-15..2026-03-31?"
+    graphrag:
+      params:
+        start_date: "2026-01-15"
+        end_date: "2026-03-31"
+        min_free_fte: 0.5
+        skill: null
+        limit: 50
+        include_debug: false
+      expect:
+        min_results: 5
+
+  - id: big_agg_top_skills
+    type: aggregation_B
+    question: "Top skills by people_count"
+    graphrag:
+      params:
+        location: null
+        seniority: null
+        limit: 20
+      expect:
+        must_include_skills_any:
+          - "python"
+          - "aws"
+
+  - id: big_reasoning_match_rfp_001
+    type: reasoning
+    question: "Dopasuj kandydatów do rfp_gen_001 (>=0.5 FTE)"
+    graphrag:
+      params:
+        rfp_id: "rfp_gen_001"
+        start_date: null
+        end_date: null
+        min_free_fte: 0.5
+        top_k: 5
+        location: null
+        seniority: null
+        max_rate: null
+        include_debug: true
+      expect:
+        top1_must_have_skills_all:
+          - "python"
+          - "aws"
+
+  - id: big_scenario_move_someone
+    type: scenario
+    question: "Co jeśli przeniesiemy p_gen_001 na rfp_gen_001 na 0.5 FTE?"
+    graphrag:
+      params:
+        person_id: "p_gen_001"
+        rfp_id: "rfp_gen_001"
+        start_date: null
+        end_date: null
+        rfp_allocation: 0.5
+        from_project_id: null
+        remove_from_project_allocation: 0.0
+        project_min_capacity_after: 0.0
+        backfill_min_free_fte: 0.5
+        backfill_max_rate: null
+        backfill_location: null
+        backfill_seniority: null
+        top_backfill: 5
+      expect:
+        person_after_free_fte_at_most: 0.5
